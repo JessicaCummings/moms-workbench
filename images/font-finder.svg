@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="A magnifying glass finding the name of a font on a photo">
+<style>
+.mg{animation:scan 3.6s ease-in-out infinite}
+.tag{animation:tag 3.6s ease-in-out infinite;transform-origin:236px 150px}
+@keyframes scan{0%,100%{transform:translate(-60px,0)}45%,70%{transform:translate(0,0)}}
+@keyframes tag{0%,45%{opacity:0;transform:scale(.7)}55%{opacity:1;transform:scale(1.06)}62%,88%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.mg,.tag{animation:none}}
+</style>
+<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#101B5C" flood-opacity=".25"/></filter></defs>
+<rect width="320" height="200" fill="#0B7F4F"/>
+<circle cx="300" cy="24" r="56" fill="#FFC233"/>
+<path d="M0 200v-70a70 70 0 0 1 70 70z" fill="#BDE6F7"/>
+<g filter="url(#sh)"><rect x="30" y="30" width="210" height="128" rx="18" fill="#fff"/></g>
+<rect x="44" y="44" width="182" height="100" rx="10" fill="#BFD3FF"/>
+<text x="135" y="108" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-weight="700" font-size="40" text-anchor="middle" fill="#101B5C">Joy</text>
+<g class="mg"><circle cx="160" cy="94" r="30" fill="#fff" fill-opacity=".35" stroke="#101B5C" stroke-width="8"/><path d="M182 116l26 26" stroke="#101B5C" stroke-width="12" stroke-linecap="round"/></g>
+<g class="tag" filter="url(#sh)"><rect x="176" y="134" width="120" height="34" rx="17" fill="#FFC233"/><text x="236" y="156" font-family="Arial,sans-serif" font-weight="800" font-size="14" text-anchor="middle" fill="#101B5C">Font found!</text></g>
+</svg>

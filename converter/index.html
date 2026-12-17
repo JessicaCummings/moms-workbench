@@ -63,8 +63,41 @@ input[type=range]{width:100%;height:44px;accent-color:var(--mat)}
 .msg.bad{color:light-dark(#b00020,#ff8a8a)}
 .note{font-size:16px;color:var(--soft);margin-top:10px}
 .hint{font-size:17px;color:var(--soft);margin:0 0 10px}
+.dk{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(prefers-reduced-motion:no-preference){.check{transition:transform .25s}.has .check{animation:land .35s ease-out}@keyframes land{from{transform:translateY(-10px);opacity:0}}}
+
+/* Desktop: everything fits on one screen, no scrolling */
+@media(min-width:900px) and (min-height:560px){
+body{height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.top{width:100%;padding:10px max(3vw,16px) 0;display:flex;flex-wrap:wrap;column-gap:24px;align-items:center}
+.top a{min-height:44px!important;font-size:17px!important}
+.top h1{font-size:28px}.top p{margin:0;font-size:16px;flex:1 1 300px}
+main{flex:1;min-height:0;width:100%;grid-template-columns:minmax(0,1fr) minmax(380px,460px);gap:20px;padding:12px max(3vw,16px) 16px}
+.mat{min-height:0;padding:16px;display:flex}
+.mat>*{flex:1}
+.drop,.view{min-height:0}
+.drop strong{font-size:22px}
+canvas#out{max-height:calc(100vh - 230px)}
+.steps{gap:10px;min-height:0;overflow:auto}
+.step{padding:12px 16px}
+h2{font-size:20px;margin-bottom:8px}.num{width:28px;height:28px;font-size:16px}
+.choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.choice{flex-direction:column;gap:4px;padding:10px;min-height:0}
+.choice input{width:22px;height:22px}
+.choice span{display:none}.choice{flex-direction:row;align-items:center}.choice input{margin:0}
+.dk{display:block}
+legend.hint{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.steps>.step:last-child .note{display:none}
+.steps>.step:last-child{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}.steps>.step:last-child h2{margin:0}.steps>.step:last-child .msg{grid-column:1/-1;margin:0;min-height:0}
+.steps>.step:first-child{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
+.steps>.step:first-child h2{margin:0}.steps>.step:first-child .note{grid-column:1/-1;margin:0}
+.sizerow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin-top:8px}.sizerow label{margin:0!important}
+.btn,select{min-height:48px}.big{font-size:20px}
+label.row{margin-top:8px}
+.note{font-size:15px;margin-top:6px}.hint{margin-bottom:6px;font-size:16px}
+.msg{margin-top:6px}
+}
 </style>
 </head>
 <body>
@@ -95,6 +128,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--mat)}
         <legend class="hint">What kind of file do you want?</legend>
         <div class="choices" id="fmts"></div>
       </fieldset>
+      <p class="note dk">Not sure? Pick PNG. It is best for Cricut.</p>
       <label class="row" id="bgRow"><input type="checkbox" id="bg"> Take away the background</label>
       <div class="bgopts" id="bgopts" hidden>
         <p class="hint">Background color found <span class="swatch" id="sw" aria-hidden="true"></span> <span id="swName"></span></p>
@@ -103,13 +137,13 @@ input[type=range]{width:100%;height:44px;accent-color:var(--mat)}
         <p class="note" id="tolHelp">Slide right if some background is left behind. Slide left if parts of your design disappear.</p>
         <label class="row"><input type="checkbox" id="inside"> Also clear the same color inside letters and shapes</label>
       </div>
-      <label for="size" style="display:block;margin-top:14px"><b>Size</b></label>
+      <div class="sizerow"><label for="size" style="display:block;margin-top:14px"><b>Size</b></label>
       <select id="size">
         <option value="0">Keep the same size</option>
         <option value="3000">Large (3000 wide)</option>
         <option value="1500">Medium (1500 wide)</option>
         <option value="800">Small, for email (800 wide)</option>
-      </select>
+      </select></div>
     </section>
 
     <section class="step">

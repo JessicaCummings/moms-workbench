@@ -13,6 +13,7 @@
 //  video  : (optional) a YouTube video id, the part after "watch?v="
 //  image  : (optional) picture on the tile, a file in the images/ folder,
 //           like "images/fonts.svg" (a .png or .jpg works too)
+//  demo   : (optional) a moving picture shown when this is the big "New" tile
 // ===============================================================
 const DROPS = [
   {
@@ -22,6 +23,16 @@ const DROPS = [
     about: "Turn any picture into PNG or JPG, and take away the white background so it is ready for your Cricut.",
     link: "converter/",
     image: "images/picture-changer.svg",
+    demo: "images/picture-changer-demo.svg",
+    tab: "crafts"
+  },
+  {
+    date: "2026-12-25",
+    kind: "website",
+    title: "Font Finder",
+    about: "Saw words you love on a sign or a shirt? Upload a photo of them and it tells you the name of the font. Free.",
+    link: "https://www.myfonts.com/pages/whatthefont",
+    image: "images/font-finder.svg",
     tab: "crafts"
   },
   {
