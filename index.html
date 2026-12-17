@@ -108,10 +108,10 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const ext=l=>/^https?:/i.test(l);
 const nice=d=>{const [y,m,dd]=String(d).split('-').map(Number);return y?new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):''};
 const art=k=>{const s=KIND[k]||KIND.website;return `<div class="art" style="background:var(--band);color:var(--brand)" aria-hidden="true"><svg viewBox="0 0 100 96">${s.icon}</svg></div>`};
-const btn=d=>`<a class="go" href="${esc(d.link)}"${ext(d.link)?' target="_blank" rel="noopener"':''}>${esc(d.button||'Open it')}${ext(d.link)?' <small>(opens a new page)</small>':''}</a>`;
+const btn=d=>`<a class="go" href="${esc(d.link)}"${ext(d.link)?' target="_blank" rel="noopener"':''}>Open${ext(d.link)?' <small>(opens a new page)</small>':''}</a>`;
 const vid=d=>d.video&&!/PUT_VIDEO/.test(d.video)?`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(d.video)}" title="Video: ${esc(d.title)}" allowfullscreen loading="lazy"></iframe></div>`:'';
 const pic=d=>d.image?`<div class="pic"><img src="${esc(d.image)}" alt="" loading="lazy"></div>`:`<div class="pic" aria-hidden="true"><svg viewBox="0 0 100 96">${(KIND[d.kind]||KIND.website).icon}</svg></div>`;
-const tile=(d,isNew)=>!d.link?`<div class="tile soon">${pic(d)}<span class="txt"><h3>${esc(d.title)}</h3><p>${esc(d.about)}</p><small>Coming soon</small></span></div>`:`<a class="tile" href="${esc(d.link)}"${ext(d.link)?' target="_blank" rel="noopener"':''}>${isNew?'<span class="new">New</span>':''}${pic(d)}<span class="txt"><h3>${esc(d.title)}</h3><p>${esc(d.about)}</p>${ext(d.link)?'<small>Opens a new page</small>':''}</span></a>`;
+const tile=(d,isNew)=>!d.link?`<div class="tile soon">${pic(d)}<span class="txt"><h3>${esc(d.title)}</h3><p>${esc(d.about)}</p><small>Coming soon</small></span></div>`:`<a class="tile" href="${esc(d.link)}"${ext(d.link)?' target="_blank" rel="noopener"':''}>${isNew?'<span class="new">New</span>':''}${pic(d)}<span class="txt"><h3>${esc(d.title)}</h3><p>${esc(d.about)}</p><small>Open${ext(d.link)?' (opens a new page)':''}</small></span></a>`;
 const card=d=>`<article class="card">${d.kind==='lesson'&&vid(d)?vid(d):art(d.kind)}<div class="body"><h3>${esc(d.title)}</h3><p>${esc(d.about)}</p>${btn(d)}</div></article>`;
 
 const items=(typeof DROPS!=='undefined'?DROPS:[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
