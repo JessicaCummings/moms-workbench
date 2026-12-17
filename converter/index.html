@@ -67,58 +67,126 @@ input[type=range]{width:100%;height:44px;accent-color:var(--mat)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(prefers-reduced-motion:no-preference){.check{transition:transform .25s}.has .check{animation:land .35s ease-out}@keyframes land{from{transform:translateY(-10px);opacity:0}}}
 
-/* Desktop: everything fits on one screen, no scrolling */
-@media(min-width:900px) and (min-height:560px){
-.top{width:100%;padding:10px max(3vw,16px) 0;display:flex;flex-wrap:wrap;column-gap:24px;align-items:center}
-.top a{min-height:44px!important;font-size:17px!important}
-.top h1{font-size:28px}.top p{margin:0;font-size:16px;flex:1 1 300px}
-main{width:100%;grid-template-columns:minmax(0,1fr) minmax(360px,420px);gap:16px;padding:12px max(3vw,16px) 24px;max-width:1100px}
-.top{max-width:1100px}
-.mat{min-height:0;padding:16px;display:flex}
-.mat>*{flex:1}
-.drop,.view{min-height:0}
-.drop strong{font-size:22px}
-canvas#out{max-height:380px}
-.steps{gap:10px}
-.step{padding:12px 16px}
-h2{font-size:20px;margin-bottom:8px}.num{width:28px;height:28px;font-size:16px}
+/* Responsive: fills the screen nicely on desktop without scrolling */
+.pt{max-width:1240px;margin:0 auto;padding:6px max(3vw,16px) 0;font-size:clamp(30px,3.4vw,40px)}
+.picon{width:64px;height:64px;color:var(--mat);display:block;margin:0 auto 10px}
+.pickbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-height:120px;border:2px dashed var(--mat);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:700;cursor:pointer;padding:12px}
+.pickbtn:hover{background:light-dark(#e6f2f9,#18303f)}
+.pickbtn .picon{width:52px;height:52px;margin:0}
+.big:disabled{background:var(--off);border-color:var(--off);color:var(--offInk)!important;opacity:1}
+.choice{gap:16px}
+.choice input{margin-right:4px}
+label.row{gap:16px}
+.dk{display:none}
+
+/* Save row, custom size, tune panel */
+.saverow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.namebox label{display:block;font-weight:700;margin-bottom:4px}
+.namewrap{display:flex;align-items:center;border:1px solid var(--soft);border-radius:8px;background:var(--card);min-height:56px;padding:0 12px}
+.namewrap:focus-within{outline:4px solid var(--focus);outline-offset:2px}
+.namewrap input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;min-height:52px;outline:0;padding:0}
+.namewrap .ext{color:var(--soft);font-weight:700;flex:none;padding-left:2px}
+.namewrap input{min-width:0;text-overflow:ellipsis}
+.big{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:auto;padding:10px 26px}
+.big svg{width:26px;height:26px}
+.custom{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;margin-top:10px}
+.custom[hidden]{display:none}
+.custom label{font-size:16px;font-weight:700;display:block}
+.custom input[type=number]{width:100%;min-height:52px;border:1px solid var(--soft);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;padding:6px 10px}
+.custom .x{padding-bottom:12px;font-weight:700}
+.unitrow{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;grid-column:1/-1}
+.unitrow label.row{margin:0;font-weight:400;font-size:17px;min-height:44px}
+.seg{display:inline-flex;border:2px solid var(--mat);border-radius:9999px;overflow:hidden}
+.seg label{display:flex;align-items:center;min-height:44px;padding:0 16px;cursor:pointer;font-weight:700;font-size:17px;margin:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--mat);color:var(--accentInk)}
+.seg label:has(input:focus-visible){outline:4px solid var(--focus);outline-offset:-4px}
+.tune{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:12px}
+.tune[hidden]{display:none}
+.tune .busy{margin:0;font-weight:700}
+.tune label.row{margin-top:4px}
+.mat{position:relative}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.wb-howto{margin:6px max(3vw,16px) 0}
+.s1 h2{margin:0}
+.sizerow{display:block}
+@media(min-width:900px){
+.pt{font-size:32px;padding-top:0}
+.wb-crumbs{padding-top:8px}
+main{gap:16px;padding:12px max(3vw,16px) 16px;max-width:1500px}
+.pt{max-width:1500px}
+.step{padding:14px 18px}
+h2{font-size:21px;margin-bottom:10px}
+.s1{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pickbtn{flex:1;flex-direction:row;min-height:60px;gap:12px;width:auto}
+.pickbtn .picon{width:40px;height:40px}
+#fname{display:none}
 .choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.choice{flex-direction:column;gap:4px;padding:10px;min-height:0}
-.choice input{width:22px;height:22px}
-.choice span{display:none}.choice{flex-direction:row;align-items:center}.choice input{margin:0}
-.dk{display:block}
+.choice{align-items:center;padding:8px 10px;min-height:52px;gap:10px}
+.choice span{display:none}.dk{display:block;margin-top:6px}
 legend.hint{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.steps>.step:last-child .note{display:none}
-.steps>.step:last-child{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}.steps>.step:last-child h2{margin:0}.steps>.step:last-child .msg{grid-column:1/-1;margin:0;min-height:0}
-.steps>.step:first-child{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
-.steps>.step:first-child h2{margin:0}.steps>.step:first-child .note{grid-column:1/-1;margin:0}
-.sizerow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin-top:8px}.sizerow label{margin:0!important}
-.btn,select{min-height:48px}.big{font-size:20px}
-label.row{margin-top:8px}
-.note{font-size:15px;margin-top:6px}.hint{margin-bottom:6px;font-size:16px}
-.msg{margin-top:6px}
+.mat{display:flex;flex-direction:column;min-height:0;padding:16px}
+.mat>.drop,.mat>.view{flex:1;min-height:0}
+.tune{position:absolute;left:16px;right:16px;bottom:16px;margin:0;box-shadow:0 6px 18px rgba(0,30,60,.18);z-index:2}
+}
+/* Wide screens: picture on the left, steps in two columns, no scrolling */
+@media(min-width:1180px) and (min-height:600px){
+body{height:100vh;display:flex;flex-direction:column;overflow:hidden}
+main{flex:1;min-height:0;width:100%;grid-template-columns:minmax(0,1.15fr) minmax(0,1.6fr)}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;min-height:0;overflow:auto}
+canvas#out{max-height:calc(100vh - 250px)}
+.keep{display:none}
+}
+
+.custom .lock{width:52px;height:52px;border-radius:50%;border:2px solid var(--mat);background:transparent;color:var(--mat);display:grid;place-items:center;padding:0;min-height:0}
+.custom .lock svg{width:24px;height:24px}
+.custom .lock[aria-pressed=false] .shackle{transform:translate(5px,-2px)}
+.custom .lock[aria-pressed=true]{background:var(--mat);color:var(--accentInk)}
+.locknote{font-size:16px;color:var(--soft)}
+.s1 .pickbtn .picon{flex:none}
+@media(min-width:900px){.s1{display:block}.s1 h2{margin-bottom:10px}}
+@media(min-width:1180px) and (min-height:600px){
+body{display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+.wb-howto{justify-self:end;align-self:center;margin-right:max(3vw,16px)}
+main{margin:0 auto;align-self:stretch}
+.wb-bar,main{grid-column:1/-1}
+.wb-crumbs{margin:0;padding:10px 0 4px max(3vw,16px);align-self:center}
+.wb-crumbs li:last-child{display:none}
+.wb-crumbs ol::after{content:"›";color:var(--soft);margin:0 10px 0 6px}
+.pt{margin:0;padding:10px 0 4px 0;align-self:center;font-size:30px}
+main{padding-top:6px;padding-bottom:10px}
+.tune{padding:10px 14px}
+.tune .note{display:none}
+.step{padding:12px 16px}h2{margin-bottom:8px}.msg{margin-top:6px}.custom{margin-top:8px}.dk{margin-bottom:0}label.row{margin-top:6px}
 }
 </style>
+<link rel="stylesheet" href="../shared/site.css">
 </head>
-<body>
-<header class="top">
-  <a href="../" style="display:inline-flex;align-items:center;min-height:48px;font-weight:700;color:inherit;font-size:20px">← Back to Mom's Workbench</a>
-  <h1>Picture Changer</h1>
-  <p>Change the file type or take away the background. Pictures stay on this computer.</p>
-</header>
+<body data-title="Picture Changer" data-mode="crafts" data-howto="../images/howto/picture-changer.svg">
+<h1 class="pt">Picture Changer</h1>
 <main>
   <section class="mat" id="mat" aria-label="Your picture">
     <div class="drop" id="drop" role="button" tabindex="0" aria-describedby="dropHelp">
-      <div><strong>Drop a picture here</strong><span id="dropHelp" style="color:var(--soft)">or click to pick one</span></div>
+      <div><svg class="picon" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="32" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="19" r="4" fill="currentColor"/><path d="M6 36l12-12 8 7 6-5 10 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg><strong>Drop a picture here</strong><span id="dropHelp" style="color:var(--soft)">or click to pick one</span></div>
     </div>
     <div class="view"><div><div class="check"><canvas id="out" aria-label="Preview of your changed picture"></canvas></div><p class="info" id="info"></p></div></div>
+    <div class="tune" id="tune" hidden>
+      <p class="busy" id="busy" role="status" aria-live="polite"></p>
+      <div id="plain" hidden>
+        <label for="tol"><b>How much to take away</b></label>
+        <input type="range" id="tol" min="2" max="60" value="18" aria-describedby="tolHelp">
+        <p class="note" id="tolHelp" style="margin-top:0">Slide right if some background is left. Slide left if parts of your design disappear.</p>
+        <label class="row"><input type="checkbox" id="inside"> Also clear the same color inside letters and shapes</label>
+      </div>
+    </div>
   </section>
 
   <div class="steps">
-    <section class="step">
+   <div class="col">
+    <section class="step s1">
       <h2><span class="num">1</span>Pick a picture</h2>
       <input type="file" id="file" accept="image/*" class="sr" aria-label="Pick a picture">
-      <button class="btn" id="pick" type="button">Pick a picture</button>
+      <button class="pickbtn" id="pick" type="button"><svg class="picon" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="32" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="19" r="4" fill="currentColor"/><path d="M6 36l12-12 8 7 6-5 10 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg><span id="pickLabel">Pick a picture</span></button>
       <p class="note" id="fname">No picture picked yet.</p>
     </section>
 
@@ -130,28 +198,45 @@ label.row{margin-top:8px}
       </fieldset>
       <p class="note dk">Not sure? Pick PNG. It is best for Cricut.</p>
       <label class="row" id="bgRow"><input type="checkbox" id="bg"> Take away the background</label>
-      <div class="bgopts" id="bgopts" hidden>
-        <p class="hint">Background color found <span class="swatch" id="sw" aria-hidden="true"></span> <span id="swName"></span></p>
-        <label for="tol"><b>How much to take away</b></label>
-        <input type="range" id="tol" min="2" max="60" value="18" aria-describedby="tolHelp">
-        <p class="note" id="tolHelp">Slide right if some background is left behind. Slide left if parts of your design disappear.</p>
-        <label class="row"><input type="checkbox" id="inside"> Also clear the same color inside letters and shapes</label>
-      </div>
-      <div class="sizerow"><label for="size" style="display:block;margin-top:14px"><b>Size</b></label>
+    </section>
+
+   </div>
+   <div class="col">
+    <section class="step">
+      <h2><span class="num">3</span>Pick a size</h2>
+      <div class="sizerow"><label for="size" class="sr">Size</label>
       <select id="size">
         <option value="0">Keep the same size</option>
         <option value="3000">Large (3000 wide)</option>
         <option value="1500">Medium (1500 wide)</option>
         <option value="800">Small, for email (800 wide)</option>
+        <option value="custom">Custom size…</option>
       </select></div>
+      <div class="custom" id="custom" hidden>
+        <div><label for="cw">Width</label><input type="number" id="cw" min="1" step="any" inputmode="decimal"></div>
+        <button type="button" class="lock" id="lock" aria-pressed="true" title="Keep the same shape"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="sr">Keep the same shape</span></button>
+        <div><label for="ch">Height</label><input type="number" id="ch" min="1" step="any" inputmode="decimal"></div>
+        <div class="unitrow">
+          <div class="seg" role="radiogroup" aria-label="Units">
+            <label><input type="radio" name="unit" value="px" checked>Pixels</label>
+            <label><input type="radio" name="unit" value="in">Inches</label>
+          </div>
+          <span class="locknote" id="lockNote">Shape is kept the same</span>
+        </div>
+      </div>
     </section>
 
     <section class="step">
-      <h2><span class="num">3</span>Save it</h2>
-      <button class="btn big" id="save" type="button" disabled>Save my new picture</button>
+      <h2><span class="num">4</span>Save it</h2>
+      <div class="saverow">
+        <div class="namebox"><label for="name">File name</label>
+          <div class="namewrap"><input id="name" type="text" autocomplete="off" spellcheck="false" value="picture-changed"><span class="ext" id="ext">.png</span></div></div>
+        <button class="btn big" id="save" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 3v6h9V3M7 21v-7h10v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Save</button>
+      </div>
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
-      <p class="note">Your original picture stays the same. A new copy is saved, usually in your Downloads folder.</p>
+      <p class="note keep">Your original picture stays the same. The new copy goes in your Downloads folder.</p>
     </section>
+   </div>
   </div>
 </main>
 <script>
@@ -161,9 +246,10 @@ const FMTS=[
   {id:'jpg',mime:'image/jpeg',name:'JPG',tip:'Smallest file, good for email and printing. No see-through parts.'},
   {id:'webp',mime:'image/webp',name:'WebP',tip:'Small file for websites. Keeps see-through parts.'}
 ];
+const DPI=300; // inches are counted at 300 dots per inch, the usual print quality
 const $=id=>document.getElementById(id);
 const fmtBox=$('fmts'),out=$('out'),ctx=out.getContext('2d',{willReadFrequently:true});
-let src=null,baseName='picture',bgColor=null,fmt='png',downloads=null;
+let src=null,baseName='picture',bgColor=null,plainBg=false,fmt='png',downloads=null,mask=null,maskFor=null,worker=null,working=false;
 
 fmtBox.innerHTML=FMTS.map((f,i)=>`<label class="choice"><input type="radio" name="fmt" value="${f.id}" ${i?'':'checked'}><div><b>${f.name}</b><span>${f.tip}</span></div></label>`).join('');
 
@@ -171,13 +257,16 @@ fmtBox.innerHTML=FMTS.map((f,i)=>`<label class="choice"><input type="radio" name
 if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{downloads=d}).catch(()=>{})}
 
 function say(t,bad){const m=$('msg');m.textContent=t;m.className='msg'+(bad?' bad':'')}
+function busy(t){$('busy').textContent=t;$('busy').hidden=!t;if(!t&&$('plain').hidden)$('tune').hidden=true}
 
 function load(file){
   if(!file)return;
   if(!file.type.startsWith('image/')&&!/\.(heic|heif)$/i.test(file.name)){say('That file is not a picture. Please pick a picture.',true);return}
   const url=URL.createObjectURL(file),img=new Image();
-  img.onload=()=>{src=img;baseName=file.name.replace(/\.[^.]+$/,'')||'picture';$('fname').textContent='Picked: '+file.name;
-    $('mat').classList.add('has');$('save').disabled=false;say('');findBg();render()};
+  img.onload=()=>{src=img;mask=null;baseName=file.name.replace(/\.[^.]+$/,'')||'picture';$('fname').textContent='Picked: '+file.name;
+    $('pickLabel').textContent='Pick a different picture';
+    $('name').value=baseName+'-changed';
+    $('mat').classList.add('has');$('save').disabled=false;say('');findBg();fillCustom();render()};
   img.onerror=()=>{say(/\.(heic|heif)$/i.test(file.name)
     ?'This is an iPhone photo (HEIC). This computer cannot open it here yet. Try opening it in Safari, or email it to yourself first, which usually turns it into a JPG.'
     :'Sorry, this picture could not be opened. Try a different one.',true)};
@@ -185,27 +274,50 @@ function load(file){
 }
 
 function findBg(){
-  // Look at the four corners and use the color that shows up most.
-  const c=document.createElement('canvas');c.width=src.naturalWidth;c.height=src.naturalHeight;
+  // Look along the edges. If they are all one plain color, use the quick color method (crisp for drawings and text).
+  const c=document.createElement('canvas'),W=src.naturalWidth,H=src.naturalHeight;c.width=W;c.height=H;
   const x=c.getContext('2d');x.drawImage(src,0,0);
-  const W=c.width-1,H=c.height-1,pts=[[0,0],[W,0],[0,H],[W,H]].map(([a,b])=>[...x.getImageData(a,b,1,1).data]);
-  const score=p=>pts.filter(q=>dist(p,q)<30).length;
-  bgColor=pts.sort((a,b)=>score(b)-score(a))[0];
-  $('sw').style.background=`rgb(${bgColor[0]},${bgColor[1]},${bgColor[2]})`;
-  $('swName').textContent=bgColor[3]<20?'(already see-through)':(bgColor[0]+bgColor[1]+bgColor[2]>700?'(white)':'');
+  const pts=[];for(let i=0;i<=10;i++){const a=Math.round((W-1)*i/10),b=Math.round((H-1)*i/10);pts.push([a,0],[a,H-1],[0,b],[W-1,b])}
+  const cols=pts.map(([a,b])=>[...x.getImageData(a,b,1,1).data]);
+  const score=p=>cols.filter(q=>dist(p,q)<12).length;
+  bgColor=cols.slice().sort((a,b)=>score(b)-score(a))[0];
+  plainBg=score(bgColor)>=cols.length*0.85;
 }
 function dist(a,b){return Math.sqrt((a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2)/4.41}
 
+function outSize(){
+  let w=src.naturalWidth,h=src.naturalHeight;const v=$('size').value;
+  if(v==='custom'){const k=unit()==='in'?DPI:1,cw=+$('cw').value*k,ch=+$('ch').value*k;
+    if(cw>0&&ch>0){w=Math.round(cw);h=Math.round(ch)}}
+  else{const max=+v;if(max&&w>max){h=Math.round(h*max/w);w=max}}
+  return[Math.min(w,8000),Math.min(h,8000)];
+}
+const unit=()=>document.querySelector('input[name=unit]:checked').value;
+const r2=n=>Math.round(n*100)/100;
+function fillCustom(){if(!src)return;const k=unit()==='in'?DPI:1;
+  const [w,h]=$('size').value==='custom'&&+$('cw').value?[+$('cw').value*k,+$('ch').value*k]:[src.naturalWidth,src.naturalHeight];
+  $('cw').value=k===1?Math.round(w):r2(w/k);$('ch').value=k===1?Math.round(h):r2(h/k)}
+function keepShape(changed){if(!src||$('lock').getAttribute('aria-pressed')!=='true')return;const ratio=src.naturalHeight/src.naturalWidth,k=unit()==='in';
+  if(changed==='cw'){const v=+$('cw').value*ratio;$('ch').value=k?r2(v):Math.round(v)}
+  else{const v=+$('ch').value/ratio;$('cw').value=k?r2(v):Math.round(v)}}
+
 function render(){
-  if(!src)return;
-  let w=src.naturalWidth,h=src.naturalHeight;const max=+$('size').value;
-  if(max&&w>max){h=Math.round(h*max/w);w=max}
+  $('custom').hidden=$('size').value!=='custom';
+  const canClear=fmt!=='jpg',want=canClear&&$('bg').checked;
+  $('bgRow').hidden=!canClear;
+  $('ext').textContent='.'+fmt;
+  if(!src){$('tune').hidden=true;return}
+  const [w,h]=outSize();
   out.width=w;out.height=h;ctx.clearRect(0,0,w,h);ctx.drawImage(src,0,0,w,h);
-  const canClear=fmt!=='jpg';
-  $('bgRow').hidden=!canClear;$('bgopts').hidden=!(canClear&&$('bg').checked);
-  if(canClear&&$('bg').checked&&bgColor)clearBg(w,h,+$('tol').value,$('inside').checked);
+  $('plain').hidden=!(want&&plainBg);$('tune').hidden=!(want&&(plainBg||!(mask&&maskFor===src)));
+  if(want){
+    if(plainBg){busy('');clearBg(w,h,+$('tol').value,$('inside').checked)}
+    else if(mask&&maskFor===src){busy('');applyMask(w,h)}
+    else smart();
+  }
   if(fmt==='jpg'){ctx.globalCompositeOperation='destination-over';ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.globalCompositeOperation='source-over'}
-  $('info').textContent=`${w} × ${h} · will save as ${baseName}-changed.${fmt}`;
+  const inch=` (${r2(w/DPI)} × ${r2(h/DPI)} inches)`;
+  $('info').textContent=`${w} × ${h} pixels${$('size').value==='custom'&&unit()==='in'?inch:''}`;
 }
 
 function clearBg(w,h,tol,everywhere){
@@ -219,8 +331,33 @@ function clearBg(w,h,tol,everywhere){
   ctx.putImageData(im,0,0);
 }
 
+// Smart way: find the main thing in the picture (runs on this computer, nothing is uploaded)
+function smart(){
+  if(working)return;working=true;
+  busy('Finding the main thing in your picture… The first time can take a minute.');
+  const S=1024,c=document.createElement('canvas');c.width=S;c.height=S;
+  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0,S,S);
+  const pixels=x.getImageData(0,0,S,S).data,forImg=src;
+  try{worker=worker||new Worker('../shared/cutout/worker.js')}catch(e){return smartFailed()}
+  worker.onmessage=e=>{working=false;busy('');
+    if(e.data.error||!e.data.mask)return smartFailed();
+    if(forImg!==src)return render();
+    const m=new ImageData(S,S),d=m.data,a=e.data.mask;for(let i=0;i<a.length;i++){d[i*4+3]=a[i]}
+    mask=document.createElement('canvas');mask.width=S;mask.height=S;mask.getContext('2d').putImageData(m,0,0);maskFor=forImg;
+    render()};
+  worker.onerror=()=>{working=false;smartFailed()};
+  worker.postMessage({pixels},[pixels.buffer]);
+}
+function smartFailed(){working=false;plainBg=true;render();busy('This works best on pictures with a plain background.')}
+function applyMask(w,h){
+  ctx.save();ctx.globalCompositeOperation='destination-in';ctx.imageSmoothingQuality='high';ctx.drawImage(mask,0,0,w,h);ctx.restore();
+}
+
+function fileName(){const n=($('name').value.trim()||baseName+'-changed').replace(/[\\/:*?"<>|]+/g,'-').replace(/\.(png|jpe?g|webp)$/i,'');return n+'.'+fmt}
+
 async function save(){
-  const f=FMTS.find(x=>x.id===fmt),name=`${baseName}-changed.${fmt}`;
+  if(working){say('One moment, still working on the background.');return}
+  const f=FMTS.find(x=>x.id===fmt),name=fileName();
   const blob=await new Promise(res=>out.toBlob(res,f.mime,.92));
   if(!blob){say('Sorry, this computer cannot make that kind of file. Try PNG.',true);return}
   if(downloads){
@@ -240,10 +377,21 @@ mat.ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};
 mat.ondragleave=()=>$('drop').classList.remove('over');
 mat.ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');load(e.dataTransfer.files[0])};
 fmtBox.onchange=e=>{fmt=e.target.value;render()};
-for(const id of['bg','inside','size'])$(id).onchange=render;
-let t;$('tol').oninput=()=>{clearTimeout(t);t=setTimeout(render,120)};
+for(const id of['bg','inside'])$(id).onchange=render;
+$('size').onchange=()=>{if($('size').value==='custom')fillCustom();render()};
+let t;const later=()=>{clearTimeout(t);t=setTimeout(render,250)};
+$('tol').oninput=later;
+$('cw').oninput=()=>{keepShape('cw');later()};$('ch').oninput=()=>{keepShape('ch');later()};
+$('lock').onclick=()=>{const on=$('lock').getAttribute('aria-pressed')!=='true';$('lock').setAttribute('aria-pressed',on);$('lockNote').textContent=on?'Shape is kept the same':'Width and height change on their own';if(on){keepShape('cw');render()}};
+let lastUnit='px';
+for(const u of document.querySelectorAll('input[name=unit]'))u.onchange=()=>{const k=DPI;
+  if(unit()==='in'&&lastUnit==='px'){$('cw').value=r2($('cw').value/k);$('ch').value=r2($('ch').value/k)}
+  if(unit()==='px'&&lastUnit==='in'){$('cw').value=Math.round($('cw').value*k);$('ch').value=Math.round($('ch').value*k)}
+  lastUnit=unit();render()};
 $('save').onclick=save;
+render();
 }
 </script>
+<script src="../shared/bar.js"></script>
 </body>
 </html>

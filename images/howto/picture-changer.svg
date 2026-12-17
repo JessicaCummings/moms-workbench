@@ -1,0 +1,100 @@
+<svg id="play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="How to use Picture Changer: pick a picture, pick PNG, tick Take away the background, then click Save.">
+<style>
+text{font-family:"Atkinson Hyperlegible",Arial,sans-serif;font-weight:700}
+#play:target .cur{animation:cur 16s ease-in-out infinite}
+#play:target .r1,#play:target .r2,#play:target .r3,#play:target .r4{animation:rip 16s ease-out infinite;transform-box:fill-box;transform-origin:center}
+#play:target .r1{animation-name:rip1}#play:target .r2{animation-name:rip2}#play:target .r3{animation-name:rip3}#play:target .r4{animation-name:rip4}
+#play:target .pic{animation:pic 16s infinite}
+#play:target .dropTxt{animation:dropTxt 16s infinite}
+#play:target .png{animation:png 16s infinite}
+#play:target .tick{animation:tick 16s infinite}
+#play:target .white{animation:white 16s infinite}
+#play:target .saved{animation:saved 16s infinite}
+#play:target .c1{animation:c1 16s infinite}#play:target .c2{animation:c2 16s infinite}#play:target .c3{animation:c3 16s infinite}#play:target .c4{animation:c4 16s infinite}
+#play:target .h1{animation:h1 16s infinite}#play:target .h2{animation:h2 16s infinite}#play:target .h3{animation:h3 16s infinite}#play:target .h4{animation:h4 16s infinite}
+.c1,.c2,.c3{opacity:0}
+.h1,.h2,.h3{opacity:0}
+@keyframes cur{0%{transform:translate(260px,330px)}7%,12%{transform:translate(520px,104px)}24%,30%{transform:translate(415px,196px)}40%,47%{transform:translate(400px,240px)}60%,70%{transform:translate(566px,366px)}92%,100%{transform:translate(260px,330px)}}
+@keyframes rip1{0%,7.5%{opacity:0;transform:scale(.3)}8.5%{opacity:.7}11%,100%{opacity:0;transform:scale(1.6)}}
+@keyframes rip2{0%,25.5%{opacity:0;transform:scale(.3)}26.5%{opacity:.7}29%,100%{opacity:0;transform:scale(1.6)}}
+@keyframes rip3{0%,41.5%{opacity:0;transform:scale(.3)}42.5%{opacity:.7}45%,100%{opacity:0;transform:scale(1.6)}}
+@keyframes rip4{0%,62.5%{opacity:0;transform:scale(.3)}63.5%{opacity:.7}66%,100%{opacity:0;transform:scale(1.6)}}
+@keyframes pic{0%,10%{opacity:0}14%,94%{opacity:1}100%{opacity:0}}
+@keyframes dropTxt{0%,9%{opacity:1}11%,96%{opacity:0}100%{opacity:1}}
+@keyframes png{0%,26%{opacity:0}27%,94%{opacity:1}100%{opacity:0}}
+@keyframes tick{0%,42%{opacity:0}43%,94%{opacity:1}100%{opacity:0}}
+@keyframes white{0%,45%{opacity:1}52%,100%{opacity:0}}
+@keyframes saved{0%,64%{opacity:0}66%,92%{opacity:1}96%,100%{opacity:0}}
+@keyframes c1{0%,22%{opacity:1}24%,100%{opacity:0}}
+@keyframes c2{0%,22%{opacity:0}24%,38%{opacity:1}40%,100%{opacity:0}}
+@keyframes c3{0%,38%{opacity:0}40%,56%{opacity:1}58%,100%{opacity:0}}
+@keyframes c4{0%,56%{opacity:0}58%,96%{opacity:1}100%{opacity:0}}
+@keyframes h1{0%,22%{opacity:1}24%,100%{opacity:0}}
+@keyframes h2{0%,22%{opacity:0}24%,38%{opacity:1}40%,100%{opacity:0}}
+@keyframes h3{0%,38%{opacity:0}40%,56%{opacity:1}58%,100%{opacity:0}}
+@keyframes h4{0%,56%{opacity:0}58%,96%{opacity:1}100%{opacity:0}}
+</style>
+<defs>
+<pattern id="chk" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#fff"/><rect width="8" height="8" fill="#dcdcdc"/><rect x="8" y="8" width="8" height="8" fill="#dcdcdc"/></pattern>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#101B5C" flood-opacity=".22"/></filter>
+</defs>
+<rect width="640" height="400" fill="#E6F2F9"/>
+<!-- caption -->
+<g text-anchor="middle" font-size="20" fill="#101B5C">
+<rect x="170" y="10" width="300" height="38" rx="19" fill="#fff"/>
+<text class="c1" x="320" y="36">Pick a picture</text>
+<text class="c2" x="320" y="36">Pick PNG</text>
+<text class="c3" x="320" y="36">Take away the background</text>
+<text class="c4" x="320" y="36">Click Save</text>
+</g>
+<!-- picture mat -->
+<rect x="20" y="62" width="340" height="320" rx="12" fill="#fff" stroke="#BDE6F7" stroke-width="2"/>
+<g class="dropTxt" opacity="0"><rect x="44" y="86" width="292" height="272" rx="10" fill="none" stroke="#006A9C" stroke-width="3" stroke-dasharray="10 8"/>
+<text x="190" y="226" text-anchor="middle" font-size="20" fill="#101B5C">Drop a picture here</text></g>
+<g class="pic">
+<rect x="90" y="122" width="200" height="200" fill="url(#chk)"/>
+<rect class="white" x="90" y="122" width="200" height="200" fill="#fff" opacity="0"/>
+<rect x="90" y="122" width="200" height="200" fill="none" stroke="#9FC3D9" stroke-width="2"/>
+<path d="M190 290c-46-30-70-56-70-88a38 38 0 0 1 70-20 38 38 0 0 1 70 20c0 32-24 58-70 88z" fill="#0096D6"/>
+<path d="M146 196a22 22 0 0 1 22-22" fill="none" stroke="#BDE6F7" stroke-width="8" stroke-linecap="round"/>
+<path d="M232 146l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#FFC233"/>
+</g>
+<!-- step 1 -->
+<g filter="url(#sh)"><rect x="376" y="62" width="244" height="80" rx="10" fill="#fff"/></g>
+<g class="h1"><rect x="376" y="62" width="244" height="80" rx="10" fill="none" stroke="#FFC233" stroke-width="4"/></g>
+<circle cx="398" cy="84" r="12" fill="#006A9C"/><text x="398" y="90" text-anchor="middle" font-size="15" fill="#fff">1</text>
+<text x="418" y="90" font-size="16" fill="#101B5C">Pick a picture</text>
+<rect x="392" y="100" width="212" height="32" rx="8" fill="#E6F2F9" stroke="#006A9C" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="452" y="108" width="20" height="16" rx="3" fill="none" stroke="#006A9C" stroke-width="2.5"/><text x="480" y="122" font-size="14" fill="#101B5C">Pick a picture</text>
+<!-- step 2 -->
+<g filter="url(#sh)"><rect x="376" y="152" width="244" height="104" rx="10" fill="#fff"/></g>
+<g class="h2"><rect x="376" y="152" width="244" height="104" rx="10" fill="none" stroke="#FFC233" stroke-width="4"/></g>
+<g class="h3"><rect x="376" y="152" width="244" height="104" rx="10" fill="none" stroke="#FFC233" stroke-width="4"/></g>
+<circle cx="398" cy="174" r="12" fill="#006A9C"/><text x="398" y="180" text-anchor="middle" font-size="15" fill="#fff">2</text>
+<text x="418" y="180" font-size="16" fill="#101B5C">Change it</text>
+<g font-size="14" fill="#101B5C">
+<rect x="392" y="184" width="66" height="26" rx="6" fill="#fff" stroke="#9FC3D9" stroke-width="2"/><circle cx="406" cy="197" r="7" fill="#fff" stroke="#006A9C" stroke-width="2"/><circle class="png" cx="406" cy="197" r="4" fill="#006A9C"/><text x="418" y="202">PNG</text>
+<rect x="464" y="184" width="66" height="26" rx="6" fill="#fff" stroke="#9FC3D9" stroke-width="2"/><circle cx="478" cy="197" r="7" fill="#fff" stroke="#006A9C" stroke-width="2"/><text x="490" y="202">JPG</text>
+<rect x="536" y="184" width="70" height="26" rx="6" fill="#fff" stroke="#9FC3D9" stroke-width="2"/><circle cx="550" cy="197" r="7" fill="#fff" stroke="#006A9C" stroke-width="2"/><text x="562" y="202">WebP</text>
+<rect x="392" y="230" width="20" height="20" rx="4" fill="#fff" stroke="#006A9C" stroke-width="2.5"/>
+<g class="tick"><rect x="392" y="230" width="20" height="20" rx="4" fill="#006A9C"/><path d="M396 240l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="420" y="245">Take away the background</text>
+</g>
+<!-- step 3 size (slim) -->
+<g filter="url(#sh)"><rect x="376" y="264" width="244" height="40" rx="10" fill="#fff"/></g>
+<circle cx="398" cy="284" r="12" fill="#006A9C"/><text x="398" y="290" text-anchor="middle" font-size="15" fill="#fff">3</text>
+<text x="418" y="289" font-size="14" fill="#101B5C">Size: keep the same</text>
+<!-- step 4 save -->
+<g filter="url(#sh)"><rect x="376" y="312" width="244" height="80" rx="10" fill="#fff"/></g>
+<g class="h4"><rect x="376" y="312" width="244" height="80" rx="10" fill="none" stroke="#FFC233" stroke-width="4"/></g>
+<circle cx="398" cy="332" r="12" fill="#006A9C"/><text x="398" y="338" text-anchor="middle" font-size="15" fill="#fff">4</text>
+<text x="418" y="338" font-size="16" fill="#101B5C">Save it</text>
+<text class="saved" x="500" y="338" font-size="13" fill="#1f6b3d">Saved!</text>
+<rect x="392" y="350" width="124" height="32" rx="6" fill="#fff" stroke="#9FC3D9" stroke-width="2"/><text x="400" y="371" font-size="13" fill="#101B5C">heart-changed<tspan fill="#5d6770">.png</tspan></text>
+<rect x="524" y="348" width="84" height="36" rx="18" fill="#006A9C"/><text x="566" y="372" text-anchor="middle" font-size="15" fill="#fff">Save</text>
+<!-- clicks + cursor -->
+<g fill="none" stroke="#FFC233" stroke-width="4">
+<circle class="r1" cx="520" cy="104" r="18" opacity="0"/><circle class="r2" cx="415" cy="196" r="18" opacity="0"/><circle class="r3" cx="400" cy="240" r="18" opacity="0"/><circle class="r4" cx="566" cy="366" r="18" opacity="0"/>
+</g>
+<g class="cur" transform="translate(566 366)"><path d="M0 0v26l7-6 5 11 5-2-5-11h9z" fill="#101B5C" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g>
+</svg>

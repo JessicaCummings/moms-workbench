@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free fonts: Google Fonts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:light-dark(#f3f3f3,#202020);--card:light-dark(#fff,#2b2b2b);--ink:light-dark(#1c1c1c,#f2f5f8);--soft:light-dark(#4f5963,#c3ccd5);--line:light-dark(#dcdcdc,#454545);--brand:light-dark(#006a9c,#33acdd);--onBrand:light-dark(#fff,#0b1218)}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+.wrap{max-width:880px;margin:auto;padding:16px max(4vw,16px) 48px}
+h1{font-size:clamp(32px,5vw,42px);line-height:1.1;margin:8px 0 8px}
+.lede{color:var(--soft);margin:0 0 24px;font-size:20px}
+.get{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:20px}
+.get img{width:160px;height:160px;background:#fff;padding:8px;border-radius:8px}
+.get h2{margin:0 0 6px;font-size:22px}.get p{margin:0 0 12px}
+.go{display:inline-flex;align-items:center;min-height:56px;padding:10px 28px;border-radius:9999px;background:var(--brand);color:var(--onBrand);font-weight:700;text-decoration:none}
+.wrap ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px}
+.wrap li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.wrap li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--onBrand);font-weight:700}
+.wrap li b{display:block;font-size:20px}
+.note{color:var(--soft);font-size:17px;margin-top:20px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:600px){.get{grid-template-columns:minmax(0,1fr)}.get img{display:none}}
+.go svg{width:22px;height:22px;margin-left:10px}
+.tip{background:light-dark(#fff6dc,#3a3220);border-radius:8px;padding:14px 18px;margin-top:20px}
+.tip b{display:block}
+</style>
+<link rel="stylesheet" href="../../shared/site.css">
+</head>
+<body data-title="Free fonts: Google Fonts" data-mode="crafts">
+<div class="wrap">
+<h1>Try your words in free fonts</h1>
+<p class="lede">Google Fonts has hundreds of free fonts. Type your words once and see them in every font.</p>
+<div class="get" style="grid-template-columns:minmax(0,1fr)">
+  <div><h2>Open Google Fonts</h2><p>It opens in a new tab. Come back here any time to read the steps.</p>
+  <a class="go" href="https://fonts.google.com/" target="_blank" rel="noopener">Open Google Fonts<span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+</div>
+<ol>
+  <li><div><b>Type your words</b>Click the box at the top that says <b style="display:inline">Type something</b> and type your words, like a name.</div></li>
+  <li><div><b>Look through the fonts</b>Scroll down. Every font now shows your words.</div></li>
+  <li><div><b>Narrow it down</b>Click <b style="display:inline">Filters</b> and pick a look, like <b style="display:inline">Handwriting</b> or <b style="display:inline">Display</b>.</div></li>
+  <li><div><b>Pick one you love</b>Click the font's name to open it.</div></li>
+  <li><div><b>Download it</b>Click <b style="display:inline">Get font</b>, then <b style="display:inline">Download all</b>. It goes to your Downloads folder.</div></li>
+  <li><div><b>Put it on your computer</b>Open the download, double-click the font file, then click <b style="display:inline">Install</b>. Close Cricut Design Space and open it again to see the new font.</div></li>
+</ol>
+
+<p class="note">Fonts here are free to use, even on crafts you sell. Stuck? Call Jess.</p>
+</div>
+<script src="../../shared/bar.js"></script>
+</body>
+</html>

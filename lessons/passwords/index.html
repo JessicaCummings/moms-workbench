@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Password Helper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:light-dark(#f3f3f3,#202020);--card:light-dark(#fff,#2b2b2b);--ink:light-dark(#1c1c1c,#f2f5f8);--soft:light-dark(#4f5963,#c3ccd5);--line:light-dark(#dcdcdc,#454545);--brand:light-dark(#006a9c,#33acdd);--onBrand:light-dark(#fff,#0b1218)}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+.wrap{max-width:880px;margin:auto;padding:16px max(4vw,16px) 48px}
+h1{font-size:clamp(32px,5vw,42px);line-height:1.1;margin:8px 0 8px}
+.lede{color:var(--soft);margin:0 0 24px;font-size:20px}
+.get{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:20px}
+.get img{width:160px;height:160px;background:#fff;padding:8px;border-radius:8px}
+.get h2{margin:0 0 6px;font-size:22px}.get p{margin:0 0 12px}
+.go{display:inline-flex;align-items:center;min-height:56px;padding:10px 28px;border-radius:9999px;background:var(--brand);color:var(--onBrand);font-weight:700;text-decoration:none}
+.wrap ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px}
+.wrap li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.wrap li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--onBrand);font-weight:700}
+.wrap li b{display:block;font-size:20px}
+.note{color:var(--soft);font-size:17px;margin-top:20px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:600px){.get{grid-template-columns:minmax(0,1fr)}.get img{display:none}}
+.go svg{width:22px;height:22px;margin-left:10px}
+.tip{background:light-dark(#fff6dc,#3a3220);border-radius:8px;padding:14px 18px;margin-top:20px}
+.tip b{display:block}
+</style>
+<link rel="stylesheet" href="../../shared/site.css">
+</head>
+<body data-title="Password Helper" data-mode="life">
+<div class="wrap">
+<h1>Keep all your passwords in one safe place</h1>
+<p class="lede">Bitwarden is a free password keeper. It remembers every password for you, on your computers and your phone. You only remember one.</p>
+<div class="get" style="grid-template-columns:minmax(0,1fr)">
+  <div><h2>Get Bitwarden free</h2><p>Start on your computer, in Microsoft Edge. The free plan is all you need.</p>
+  <a class="go" href="https://get.bitwarden.com/" target="_blank" rel="noopener">Open Bitwarden<span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+</div>
+<ol>
+  <li><div><b>Add it to Edge</b>Click the button above. It opens the Edge store. Click <b style="display:inline">Get</b>, then <b style="display:inline">Add extension</b>. If you don't see the Bitwarden shield at the top right, click the puzzle piece and then the pin next to Bitwarden.</div></li>
+  <li><div><b>Make your account</b>Click the shield, then <b style="display:inline">Create account</b>. Type your email and name. If Bitwarden emails you a link, click it.</div></li>
+  <li><div><b>Make ONE master password</b>This is the only password you need to remember. Make it a short sentence, like four words with spaces. Write it on a card and keep the card somewhere safe at home. Bitwarden can't get it back if you forget it.</div></li>
+  <li><div><b>Add it to your other computers</b>On each computer, open this page in Edge, click the button above and sign in with the same email and master password.</div></li>
+  <li><div><b>Add it to your phone</b>On your Android phone, open the Play Store, search <b style="display:inline">Bitwarden</b> and tap <b style="display:inline">Install</b>. Sign in the same way.</div></li>
+  <li><div><b>Move your binder in, a few at a time</b>Click the shield, then <b style="display:inline">New</b>, then <b style="display:inline">Login</b>. Type the website, your username and the password from your binder. Click <b style="display:inline">Save</b>. Do five a day. There is no rush.</div></li>
+  <li><div><b>Let it fill in for you</b>Next time you sign in to a website, click the shield and pick your login. Bitwarden types it for you.</div></li>
+  <li><div><b>When the binder is all moved</b>Check a few logins work. Then shred the binder pages, or lock them away. Keep only your master password card.</div></li>
+</ol>
+
+<p class="note">Bitwarden works on Microsoft Edge and Chrome. It doesn't work in Internet Explorer, which Windows no longer supports. Stuck? Call Jess.</p>
+</div>
+<script src="../../shared/bar.js"></script>
+</body>
+</html>
