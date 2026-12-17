@@ -32,6 +32,8 @@ h1{font-size:clamp(36px,5vw,48px)}h2{font-size:clamp(26px,3.2vw,30px);margin-bot
 .brand{font-weight:700;font-size:22px}
 .mode{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 18px;border-radius:9999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
 .mode:hover{border-color:var(--brand)}
+.mode{white-space:nowrap}
+@media(max-width:480px){.brand{font-size:19px}.mode{font-size:15px;padding:6px 14px;min-height:44px}.logo{width:38px;height:38px;font-size:18px}}
 header{padding:40px 0 32px;background:var(--band);border-bottom:1px solid var(--line)}
 header p{margin:8px 0 24px;color:var(--soft);font-size:20px}
 .search{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:9999px;padding:0 24px;background:var(--card);max-width:720px;box-shadow:0 1px 3px rgba(0,90,150,.06)}
@@ -67,6 +69,15 @@ section{margin:48px 0}
 .tile p{margin:0;color:var(--soft);font-size:17px;line-height:1.4}
 .tile small{color:var(--brand);font-size:16px;font-weight:700;margin-top:4px}
 .tile .new{position:absolute;top:12px;left:12px;background:var(--brand);color:var(--onBrand);font-weight:700;font-size:15px;border-radius:9999px;padding:4px 12px}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;background:#006a9c;color:#fff;text-decoration:none;border:2px solid transparent}
+.feat:hover{border-color:var(--ink)}
+.feat .body{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:12px;justify-content:center}
+.feat h3{font-size:clamp(30px,4vw,40px)}.feat p{margin:0;font-size:21px;color:#fff}
+.feat .chip{align-self:flex-start;font-size:15px;font-weight:700;background:#fff;color:#004f75;border-radius:9999px;padding:4px 12px}
+.feat .date{color:#d7ecf7;font-size:16px}
+.feat .demo{background:#e6f2f9;display:grid;place-items:center;min-height:260px}
+.feat .demo img{width:100%;height:100%;object-fit:contain;display:block}
+@media(max-width:700px){.feat{grid-template-columns:minmax(0,1fr)}.feat .demo{order:-1;min-height:200px}}
 .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:24px}
 .video{position:relative;aspect-ratio:16/9;background:#000}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -91,6 +102,8 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--soft);fo
     </nav>
   </div>
 </header>
+
+<div class="band" id="newBand"><div class="wrap"><h2>New from Jess</h2><div id="feat"></div></div></div>
 
 <div class="wrap">
   <section id="gridSec"><h2 id="gridTitle">My craft tools</h2><div class="apps" id="tools"></div></section>
@@ -136,7 +149,10 @@ function draw(){
   const list=items.filter(d=>hit(d)&&(q||tab==='all'||tabOf(d)===tab));
   for(const a of document.querySelectorAll('.tab')){if(a.dataset.tab===tab&&!q)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   const newest=items[0];
-  const show=d=>d.kind==='lesson'&&vid(d)?card(d):tile(d,d===newest);
+  const f=list.find(d=>d.link)||null;
+  document.getElementById('newBand').hidden=!f||!!q||tab==='all';
+  document.getElementById('feat').innerHTML=f?`<a class="feat" href="${esc(f.link)}"${ext(f.link)?' target="_blank" rel="noopener"':''}><span class="body"><span class="chip">New</span><span class="date">Added ${esc(nice(f.date))}</span><h3>${esc(f.title)}</h3><p>${esc(f.about)}</p></span><span class="demo">${f.demo||f.image?`<img src="${esc(f.demo||f.image)}" alt="">`:''}</span></a>`:'';
+  const show=d=>d.kind==='lesson'&&vid(d)?card(d):tile(d,false);
   document.getElementById('gridTitle').textContent=q?'Everything that matches':(tab==='all'?'Everything':TABS[tab]);
   document.getElementById('tools').innerHTML=list.length?list.map(show).join(''):`<p class="empty">${q?'Nothing matches “'+esc(q)+'”. Try a different word, or call Jess.':'Nothing here yet. Jess is working on it!'}</p>`;
 }

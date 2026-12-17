@@ -1,14 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="A photo editing window with a paintbrush and layers">
-<rect width="320" height="200" fill="#cfe3f7"/>
-<rect x="24" y="22" width="272" height="160" rx="10" fill="#2b2f36"/>
-<rect x="24" y="22" width="272" height="20" rx="10" fill="#3b414a"/>
-<circle cx="38" cy="32" r="4" fill="#ff6b6b"/><circle cx="52" cy="32" r="4" fill="#ffd166"/><circle cx="66" cy="32" r="4" fill="#06d6a0"/>
-<rect x="32" y="50" width="22" height="122" rx="4" fill="#3b414a"/>
-<rect x="37" y="58" width="12" height="12" rx="2" fill="#9fb3c8"/><rect x="37" y="78" width="12" height="12" rx="2" fill="#31a8ff"/><rect x="37" y="98" width="12" height="12" rx="2" fill="#9fb3c8"/><rect x="37" y="118" width="12" height="12" rx="2" fill="#9fb3c8"/>
-<rect x="64" y="50" width="160" height="122" fill="#fff"/>
-<circle cx="110" cy="96" r="24" fill="#f2b630"/>
-<path d="M64 172l50-46 30 26 26-20 54 40z" fill="#3f8f4f"/>
-<path d="M150 70l38-30 8 8-30 38z" fill="#c98b4a"/><path d="M150 70l16 16-12 8c-8 2-12-4-10-12z" fill="#d94f6a"/>
-<rect x="232" y="50" width="56" height="122" rx="4" fill="#3b414a"/>
-<rect x="238" y="58" width="44" height="18" rx="3" fill="#31a8ff"/><rect x="238" y="82" width="44" height="18" rx="3" fill="#59606b"/><rect x="238" y="106" width="44" height="18" rx="3" fill="#59606b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="A photo editor with a paintbrush painting a stroke">
+<style>
+.st{stroke-dasharray:140;animation:draw 3s ease-in-out infinite}
+.br{animation:move 3s ease-in-out infinite}
+.ly{animation:blink 3s steps(1) infinite}
+@keyframes draw{0%{stroke-dashoffset:140}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:140}}
+@keyframes move{0%{transform:translate(-70px,16px)}55%,85%{transform:translate(0,0)}100%{transform:translate(-70px,16px)}}
+@keyframes blink{0%,50%{fill:#E2E9FF}51%,100%{fill:#FFC233}}
+@media (prefers-reduced-motion:reduce){.st,.br,.ly{animation:none}.st{stroke-dashoffset:0}}
+</style>
+<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#101B5C" flood-opacity=".25"/></filter></defs>
+<rect width="320" height="200" fill="#006A9C"/>
+<circle cx="300" cy="20" r="58" fill="#FFC233"/>
+<path d="M0 200v-80a80 80 0 0 1 80 80z" fill="#BDE6F7"/>
+<g filter="url(#sh)"><rect x="30" y="24" width="260" height="152" rx="18" fill="#fff"/></g>
+<circle cx="48" cy="40" r="4" fill="#B4237A"/><circle cx="61" cy="40" r="4" fill="#FFC233"/><circle cx="74" cy="40" r="4" fill="#0B7F4F"/>
+<rect x="42" y="54" width="20" height="108" rx="8" fill="#EEF2FB"/>
+<circle cx="52" cy="68" r="5" fill="#2457F5"/><rect x="47" y="82" width="10" height="10" rx="2" fill="#B4BFE0"/><path d="M52 102l6 10h-12z" fill="#B4BFE0"/>
+<rect x="72" y="54" width="150" height="108" rx="10" fill="#BFD3FF"/>
+<circle cx="108" cy="86" r="16" fill="#FFC233"/>
+<path d="M72 152l48-42 28 24 24-18 50 36v0a10 10 0 0 1-10 10H82a10 10 0 0 1-10-10z" fill="#0B7F4F"/>
+<path class="st" d="M92 136c20-14 40 6 60-6s30-10 44-4" fill="none" stroke="#B4237A" stroke-width="8" stroke-linecap="round"/>
+<g class="br"><path d="M196 126l30-34 9 8-29 35z" fill="#101B5C"/><path d="M196 126l10 9-8 6c-6 2-10-2-8-8z" fill="#B4237A"/></g>
+<rect x="232" y="54" width="46" height="18" rx="9" fill="#2457F5"/><rect class="ly" x="232" y="78" width="46" height="18" rx="9" fill="#E2E9FF"/><rect x="232" y="102" width="46" height="18" rx="9" fill="#E2E9FF"/>
 </svg>
