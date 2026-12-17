@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Demo: a picture's white background disappears, it gets cut into a circle, and is saved as a PNG">
 <style>
 *{font-family:Arial,sans-serif}
-.wb{animation:wb 7s infinite}
-.ck{animation:ck 7s infinite}
-.cir{animation:cir 7s infinite}
-.sq{animation:sq 7s infinite}
-.cur{animation:cur 7s ease-in-out infinite}
-.t1{animation:t1 7s infinite}.t2{animation:t2 7s infinite}.t3{animation:t3 7s infinite}
-.ok{animation:ok 7s infinite;transform-origin:200px 262px;transform-box:view-box}
+.wb{animation:wb 12s infinite}
+.ck{animation:ck 12s infinite}
+.cir{animation:cir 12s infinite}
+.sq{animation:sq 12s infinite}
+.cur{animation:cur 12s ease-in-out infinite}
+.t1{animation:t1 12s infinite}.t2{animation:t2 12s infinite}.t3{animation:t3 12s infinite}
+.ok{animation:ok 12s infinite;transform-origin:200px 262px;transform-box:view-box}
 @keyframes wb{0%,22%{opacity:1}30%,100%{opacity:0}}
 @keyframes ck{0%,22%{opacity:0}30%,100%{opacity:1}}
 @keyframes sq{0%,48%{opacity:1}56%,100%{opacity:0}}
