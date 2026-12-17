@@ -8,8 +8,8 @@
 //  kind   : "tool" (our own tools), "download", "website", or "lesson"
 //  title  : big name she sees
 //  about  : one plain sentence: what it does for HER
-//  button : the words on the button ("Get it free", "Open it", "Watch")
 //  link   : where the button goes (a web address, or a folder like "converter/")
+//           leave it "" to show the tile as "Coming soon"
 //  video  : (optional) a YouTube video id, the part after "watch?v="
 //  image  : (optional) picture on the tile, a file in the images/ folder,
 //           like "images/fonts.svg" (a .png or .jpg works too)
@@ -20,18 +20,16 @@ const DROPS = [
     kind: "tool",
     title: "Picture Changer",
     about: "Turn any picture into PNG or JPG, and take away the white background so it is ready for your Cricut.",
-    button: "Open it",
     link: "converter/",
     image: "images/picture-changer.svg",
     tab: "crafts"
   },
   {
     date: "2026-12-25",
-    kind: "website",
-    title: "Free Photoshop: Photopea",
-    about: "Works just like Photoshop, right in your web browser. Nothing to install, nothing to pay.",
-    button: "Open it free",
-    link: "https://www.photopea.com/",
+    kind: "tool",
+    title: "PhotoCraft",
+    about: "Your photo editor for fixing and decorating pictures, right here on your Workbench.",
+    link: "",
     image: "images/photo-editor.svg",
     tab: "crafts"
   },
@@ -40,7 +38,6 @@ const DROPS = [
     kind: "website",
     title: "Free fonts: Google Fonts",
     about: "Type your words at the top and see them in hundreds of free fonts. Every font here is free to use on crafts you sell.",
-    button: "Find a font",
     link: "https://fonts.google.com/",
     image: "images/fonts.svg",
     tab: "crafts"
@@ -53,7 +50,6 @@ const DROPS = [
   //   kind: "lesson",
   //   title: "Keep all your passwords in one safe place",
   //   about: "Bitwarden is a free password keeper. Watch the video, then click the button to get it.",
-  //   button: "Get Bitwarden free",
   //   link: "https://bitwarden.com/download/",
   //   video: "PUT_VIDEO_ID_HERE"
   // }
