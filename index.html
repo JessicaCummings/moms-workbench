@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mom's Workbench</title>
-<meta name="claude:search" content="A friendly home page of free craft tools, downloads and how-to videos, updated regularly by a family member. Big search box at the top, a large card for the newest thing with one big button, then tool tiles, lessons with videos, and an archive. Looks like a warm craft-table shop where every button is free.">
+<meta name="claude:search" content="A friendly home page of free craft tools, downloads and how-to videos, updated regularly by a family member. Big search box at the top, then a grid of app tiles, newest first, with a New tag on the latest one. Tools show as app tiles with a picture of what each one does.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -41,13 +41,6 @@ header p{margin:8px 0 24px;color:var(--soft);font-size:20px}
 .tab:hover{background:var(--band)}
 .tab[aria-current=page]{background:var(--brand);color:var(--onBrand)}
 .band{padding:48px 0 8px}
-.feat{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#006a9c,#003f5f);color:#fff;box-shadow:0 12px 32px rgba(0,90,150,.15)}
-.feat .body{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:14px;justify-content:center}
-.feat .art{min-height:280px;background:rgba(255,255,255,.08)!important;color:#fff!important}
-.feat h3{font-size:clamp(30px,4vw,42px)}.feat .date{color:#d7ecf7}
-.feat .go{background:#fff;color:#003f5f}.feat .go:hover{background:#e6f4fb}
-.badge{align-self:flex-start;font-size:15px;font-weight:700;background:#fff;color:#003f5f;border-radius:4px;padding:4px 10px}
-@media(max-width:700px){.feat{grid-template-columns:minmax(0,1fr)}.feat .art{min-height:160px;order:-1}}
 .art{display:grid;place-items:center}.art svg{width:min(140px,50%);height:auto}
 .date{font-size:16px;color:var(--soft)}
 .go{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;background:var(--brand);color:var(--onBrand);text-decoration:none;font-weight:700;font-size:20px;min-height:56px;padding:12px 32px;border-radius:9999px;align-self:flex-start;box-shadow:0 1px 3px rgba(0,90,150,.1)}
@@ -61,15 +54,22 @@ section{margin:48px 0}
 .card .art{height:150px}
 .card .body{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
 .card p{margin:0;color:var(--soft)}.card .go{margin-top:auto}
+.tile{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:var(--ink);text-decoration:none;transition:box-shadow .2s,transform .2s}
+.tile:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.tile .pic{aspect-ratio:16/10;background:var(--band);display:grid;place-items:center;color:var(--brand)}
+.tile .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .pic svg{width:40%;height:auto}
+.tile .txt{padding:16px 20px 20px;display:flex;flex-direction:column;gap:4px}
+.tile h3{font-size:22px}
+.tile p{margin:0;color:var(--soft);font-size:17px;line-height:1.4}
+.tile small{color:var(--brand);font-size:16px;font-weight:700;margin-top:4px}
+.tile .new{position:absolute;top:12px;left:12px;background:var(--brand);color:var(--onBrand);font-weight:700;font-size:15px;border-radius:9999px;padding:4px 12px}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:24px}
 .video{position:relative;aspect-ratio:16/9;background:#000}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.list li{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--line);background:var(--card)}
-.list li:last-child{border-bottom:0}
-.list a{color:var(--brand);font-weight:700;font-size:20px}
 .empty{padding:24px;border:1px dashed var(--line);border-radius:12px;color:var(--soft);background:var(--card)}
 footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--soft);font-size:17px}
-@media(prefers-reduced-motion:reduce){.card{transition:none}}
+@media(prefers-reduced-motion:reduce){.card,.tile{transition:none}.tile:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -77,7 +77,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--soft);fo
 <header>
   <div class="wrap">
     <h1>Hi Mom!</h1>
-    <p>Everything I made for you is here. Every button is free.</p>
+    <p>Everything I made for you is here. Coded with love.</p>
     <label class="search" for="q">
       <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
       <input id="q" type="search" placeholder="Try “fonts”" aria-label="Search everything Jess made you">
@@ -90,11 +90,8 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--soft);fo
   </div>
 </header>
 
-<div class="band" id="newBand"><div class="wrap"><h2>New from Jess</h2><div id="feat"></div></div></div>
-
 <div class="wrap">
-  <section id="gridSec"><h2 id="gridTitle">My craft tools</h2><div class="grid" id="tools"></div></section>
-  <section id="allSec"><h2>Everything so far</h2><ul class="list" id="all"></ul></section>
+  <section id="gridSec"><h2 id="gridTitle">My craft tools</h2><div class="apps" id="tools"></div></section>
   <footer>Stuck on something? Call Jess. Love you!</footer>
 </div>
 
@@ -113,6 +110,8 @@ const nice=d=>{const [y,m,dd]=String(d).split('-').map(Number);return y?new Date
 const art=k=>{const s=KIND[k]||KIND.website;return `<div class="art" style="background:var(--band);color:var(--brand)" aria-hidden="true"><svg viewBox="0 0 100 96">${s.icon}</svg></div>`};
 const btn=d=>`<a class="go" href="${esc(d.link)}"${ext(d.link)?' target="_blank" rel="noopener"':''}>${esc(d.button||'Open it')}${ext(d.link)?' <small>(opens a new page)</small>':''}</a>`;
 const vid=d=>d.video&&!/PUT_VIDEO/.test(d.video)?`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(d.video)}" title="Video: ${esc(d.title)}" allowfullscreen loading="lazy"></iframe></div>`:'';
+const pic=d=>d.image?`<div class="pic"><img src="${esc(d.image)}" alt="" loading="lazy"></div>`:`<div class="pic" aria-hidden="true"><svg viewBox="0 0 100 96">${(KIND[d.kind]||KIND.website).icon}</svg></div>`;
+const tile=(d,isNew)=>`<a class="tile" href="${esc(d.link)}"${ext(d.link)?' target="_blank" rel="noopener"':''}>${isNew?'<span class="new">New</span>':''}${pic(d)}<span class="txt"><h3>${esc(d.title)}</h3><p>${esc(d.about)}</p>${ext(d.link)?'<small>Opens a new page</small>':''}</span></a>`;
 const card=d=>`<article class="card">${d.kind==='lesson'&&vid(d)?vid(d):art(d.kind)}<div class="body"><h3>${esc(d.title)}</h3><p>${esc(d.about)}</p>${btn(d)}</div></article>`;
 
 const items=(typeof DROPS!=='undefined'?DROPS:[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
@@ -125,16 +124,10 @@ function draw(){
   const hit=d=>!q||(d.title+' '+d.about+' '+d.kind).toLowerCase().includes(q);
   const list=items.filter(d=>hit(d)&&(q||tab==='all'||tabOf(d)===tab));
   for(const a of document.querySelectorAll('.tab')){if(a.dataset.tab===tab&&!q)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
-  const f=list[0];
-  document.getElementById('newBand').hidden=tab==='all'&&!q;
-  document.getElementById('feat').innerHTML=f?`<article class="feat"><div class="body"><span class="badge">New</span><span class="date">Added ${esc(nice(f.date))}</span><h3>${esc(f.title)}</h3><p style="margin:0;font-size:21px">${esc(f.about)}</p>${btn(f)}</div>${f.kind==='lesson'&&vid(f)?vid(f):art(f.kind)}</article>`
-    :`<p class="empty">${q?'Nothing matches “'+esc(q)+'”. Try a different word, or call Jess.':'Nothing here yet. Jess is working on it!'}</p>`;
-  const showGrid=!(tab==='all'&&!q)&&(list.length>0||!!q);
-  document.getElementById('gridSec').hidden=!showGrid;
-  document.getElementById('gridTitle').textContent=q?'Everything that matches':TABS[tab];
-  document.getElementById('tools').innerHTML=list.length?list.map(card).join(''):'<p class="empty">Nothing here yet. Jess is working on it!</p>';
-  document.getElementById('allSec').hidden=!(tab==='all'&&!q);
-  document.getElementById('all').innerHTML=items.map(d=>`<li><a href="${esc(d.link)}"${ext(d.link)?' target="_blank" rel="noopener"':''}>${esc(d.title)}</a><span class="date">${esc(nice(d.date))}</span></li>`).join('')||'<li>Nothing yet.</li>';
+  const newest=items[0];
+  const show=d=>d.kind==='lesson'&&vid(d)?card(d):tile(d,d===newest);
+  document.getElementById('gridTitle').textContent=q?'Everything that matches':(tab==='all'?'Everything':TABS[tab]);
+  document.getElementById('tools').innerHTML=list.length?list.map(show).join(''):`<p class="empty">${q?'Nothing matches “'+esc(q)+'”. Try a different word, or call Jess.':'Nothing here yet. Jess is working on it!'}</p>`;
 }
 function route(){const h=location.hash.slice(1);tab=h in TABS||h==='all'?h:'crafts';draw()}
 window.addEventListener('hashchange',route);

@@ -11,6 +11,8 @@
 //  button : the words on the button ("Get it free", "Open it", "Watch")
 //  link   : where the button goes (a web address, or a folder like "converter/")
 //  video  : (optional) a YouTube video id, the part after "watch?v="
+//  image  : (optional) picture on the tile, a file in the images/ folder,
+//           like "images/fonts.svg" (a .png or .jpg works too)
 // ===============================================================
 const DROPS = [
   {
@@ -20,6 +22,7 @@ const DROPS = [
     about: "Turn any picture into PNG or JPG, and take away the white background so it is ready for your Cricut.",
     button: "Open it",
     link: "converter/",
+    image: "images/picture-changer.svg",
     tab: "crafts"
   },
   {
@@ -29,6 +32,7 @@ const DROPS = [
     about: "Works just like Photoshop, right in your web browser. Nothing to install, nothing to pay.",
     button: "Open it free",
     link: "https://www.photopea.com/",
+    image: "images/photo-editor.svg",
     tab: "crafts"
   },
   {
@@ -38,6 +42,7 @@ const DROPS = [
     about: "Type your words at the top and see them in hundreds of free fonts. Every font here is free to use on crafts you sell.",
     button: "Find a font",
     link: "https://fonts.google.com/",
+    image: "images/fonts.svg",
     tab: "crafts"
   }
 
