@@ -1,10 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="A JPG photo turning into a see-through PNG">
+<svg id="play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="A JPG photo turning into a see-through PNG">
 <style>
-.ar{animation:nudge 2.4s ease-in-out infinite}
-.cut{animation:pop 2.4s ease-in-out infinite;transform-origin:244px 100px}
+#play:target .ar{animation:nudge 3.6s ease-in-out infinite}
+#play:target .cut{animation:pop 3.6s ease-in-out infinite;transform-origin:244px 100px}
 @keyframes nudge{0%,100%{transform:translateX(-4px)}50%{transform:translateX(6px)}}
 @keyframes pop{0%,30%{transform:scale(.6);opacity:0}50%{transform:scale(1.08);opacity:1}62%,100%{transform:scale(1);opacity:1}}
-@media (prefers-reduced-motion:reduce){.ar,.cut{animation:none}}
 </style>
 <defs><pattern id="ck" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fff"/><rect width="7" height="7" fill="#E6F2F9"/><rect x="7" y="7" width="7" height="7" fill="#E6F2F9"/></pattern>
 <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#101B5C" flood-opacity=".25"/></filter></defs>

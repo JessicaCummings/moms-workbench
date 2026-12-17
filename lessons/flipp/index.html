@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up Flipp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:light-dark(#f3f3f3,#202020);--card:light-dark(#fff,#2b2b2b);--ink:light-dark(#1c1c1c,#f2f5f8);--soft:light-dark(#4f5963,#c3ccd5);--line:light-dark(#dcdcdc,#454545);--brand:light-dark(#006a9c,#33acdd);--onBrand:light-dark(#fff,#0b1218)}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+.wrap{max-width:880px;margin:auto;padding:16px max(4vw,16px) 48px}
+.back{display:inline-flex;align-items:center;min-height:48px;font-weight:700;color:var(--ink)}
+h1{font-size:clamp(32px,5vw,42px);line-height:1.1;margin:8px 0 8px}
+.lede{color:var(--soft);margin:0 0 24px;font-size:20px}
+.get{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:20px}
+.get img{width:160px;height:160px;background:#fff;padding:8px;border-radius:8px}
+.get h2{margin:0 0 6px;font-size:22px}.get p{margin:0 0 12px}
+.go{display:inline-flex;align-items:center;min-height:56px;padding:10px 28px;border-radius:9999px;background:var(--brand);color:var(--onBrand);font-weight:700;text-decoration:none}
+ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px}
+li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--onBrand);font-weight:700}
+li b{display:block;font-size:20px}
+.note{color:var(--soft);font-size:17px;margin-top:20px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:600px){.get{grid-template-columns:minmax(0,1fr)}.get img{display:none}}
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('wb-mode')||'light'}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../#life">← Back to Mom's Workbench</a>
+<h1>Find sales on your shopping list with Flipp</h1>
+<p class="lede">Flipp is a free phone app. You type what you need, and it shows which stores have it on sale this week, like Meijer, Kroger and Aldi.</p>
+<div class="get">
+  <img src="qr-play.svg" alt="QR code that opens Flipp in the Google Play Store">
+  <div><h2>Get Flipp on your phone</h2><p>Point your phone camera at the square, or tap the button if you're on your phone now.</p>
+  <a class="go" href="https://play.google.com/store/apps/details?id=com.wishabi.flipp" target="_blank" rel="noopener">Get Flipp free</a></div>
+</div>
+<ol>
+  <li><div><b>Install it</b>Tap the green <b style="display:inline">Install</b> button in the Play Store. Then tap <b style="display:inline">Open</b>.</div></li>
+  <li><div><b>Tell it where you live</b>Type your ZIP code (or allow your location) so it shows stores near you.</div></li>
+  <li><div><b>Pick your stores</b>Tap the heart on Meijer, Kroger, Aldi and Sam's Club so they show up first.</div></li>
+  <li><div><b>Make your list</b>Tap <b style="display:inline">Shopping List</b> and type what you need, like "butter" or "paper towels".</div></li>
+  <li><div><b>See the deals</b>Flipp shows which store has each item on sale. Tap a deal to add it to your list.</div></li>
+  <li><div><b>Get a heads-up</b>Add things you buy often to your <b style="display:inline">Watch List</b>. Flipp tells you when they go on sale.</div></li>
+</ol>
+<p class="note">You don't need an account to use it. If a store doesn't show up, it may not be in Flipp near you. Stuck? Call Jess.</p>
+</div>
+</body>
+</html>

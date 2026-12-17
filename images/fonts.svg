@@ -1,11 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Words written in three different fonts">
+<svg id="play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Words written in three different fonts">
 <style>
-.r{animation:show 4.5s ease-in-out infinite;opacity:.3}
-.r2{animation-delay:1.5s}.r3{animation-delay:3s}
-.c{animation:blink 1s steps(1) infinite}
+#play:target .r{animation:show 6s ease-in-out infinite;opacity:.3}
+#play:target .r2{animation-delay:2s}#play:target .r3{animation-delay:4s}
+#play:target .c{animation:blink 1s steps(1) infinite}
 @keyframes show{0%,100%{opacity:.3}10%,30%{opacity:1}40%{opacity:.3}}
 @keyframes blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.r{animation:none;opacity:1}.c{animation:none}}
 </style>
 <defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#101B5C" flood-opacity=".25"/></filter></defs>
 <rect width="320" height="200" fill="#024AD8"/>

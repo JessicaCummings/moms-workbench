@@ -4,7 +4,7 @@
 //  TOP of the list, change the words, save, then commit and push.
 //
 //  date   : "YYYY-MM-DD"  (newest shows first automatically)
-//  tab    : "crafts" or "help" (which tab it shows up on)
+//  tab    : "crafts" (Craft Mode) or "life" (Life Mode)
 //  kind   : "tool" (our own tools), "download", "website", or "lesson"
 //  title  : big name she sees
 //  about  : one plain sentence: what it does for HER
@@ -54,10 +54,20 @@ const DROPS = [
     tab: "crafts"
   }
 
+  ,{
+    date: "2026-12-25",
+    kind: "lesson",
+    title: "Flipp: sales on your list",
+    about: "A free phone app. Type what you need and it shows which stores have it on sale this week.",
+    link: "lessons/flipp/",
+    image: "images/flipp.svg",
+    tab: "life"
+  }
+
   // EXAMPLE OF A LESSON (remove the two slashes on each line to use it):
   // ,{
   //   date: "2027-01-08",
-  //   tab: "help",
+  //   tab: "life",
   //   kind: "lesson",
   //   title: "Keep all your passwords in one safe place",
   //   about: "Bitwarden is a free password keeper. Watch the video, then click the button to get it.",
