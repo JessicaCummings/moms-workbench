@@ -28,14 +28,14 @@ h1{font-size:clamp(34px,5vw,48px)}h2{font-size:24px;margin-bottom:10px}
 .top p{margin:8px 0 0;color:var(--soft);max-width:60ch}
 main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding:20px max(5vw,16px) 48px;max-width:1240px;margin:auto}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
-.mat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative;min-height:420px}
+.mat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative;min-height:240px}
 .ruler{display:none;position:absolute;color:#fff;font-size:13px;opacity:.85}
 .ruler.x{top:8px;left:34px;right:22px;display:flex;justify-content:space-between}
 .ruler.y{left:10px;top:34px;bottom:22px;display:flex;flex-direction:column;justify-content:space-between}
-.drop{height:100%;min-height:364px;border:2px dashed var(--mat);border-radius:12px;display:grid;place-items:center;text-align:center;color:var(--ink);background:var(--card);padding:20px;cursor:pointer}
+.drop{height:100%;min-height:190px;border:2px dashed var(--mat);border-radius:12px;display:grid;place-items:center;text-align:center;color:var(--ink);background:var(--card);padding:20px;cursor:pointer}
 .drop.over{background:var(--panel)}
 .drop strong{font-size:26px;display:block;margin-bottom:6px}
-.view{display:none;height:100%;min-height:364px;place-items:center}
+.view{display:none;height:100%;min-height:190px;place-items:center}
 .has .drop{display:none}.has .view{display:grid}
 .check{background:#fff;background-image:conic-gradient(#d9d9d9 25%,#fff 0 50%,#d9d9d9 0 75%,#fff 0);background-size:22px 22px;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.3);max-width:100%;line-height:0}
 canvas#out{max-width:100%;max-height:520px;height:auto;display:block}
@@ -69,17 +69,17 @@ input[type=range]{width:100%;height:44px;accent-color:var(--mat)}
 
 /* Desktop: everything fits on one screen, no scrolling */
 @media(min-width:900px) and (min-height:560px){
-body{height:100vh;display:flex;flex-direction:column;overflow:hidden}
 .top{width:100%;padding:10px max(3vw,16px) 0;display:flex;flex-wrap:wrap;column-gap:24px;align-items:center}
 .top a{min-height:44px!important;font-size:17px!important}
 .top h1{font-size:28px}.top p{margin:0;font-size:16px;flex:1 1 300px}
-main{flex:1;min-height:0;width:100%;grid-template-columns:minmax(0,1fr) minmax(380px,460px);gap:20px;padding:12px max(3vw,16px) 16px}
+main{width:100%;grid-template-columns:minmax(0,1fr) minmax(360px,420px);gap:16px;padding:12px max(3vw,16px) 24px;max-width:1100px}
+.top{max-width:1100px}
 .mat{min-height:0;padding:16px;display:flex}
 .mat>*{flex:1}
 .drop,.view{min-height:0}
 .drop strong{font-size:22px}
-canvas#out{max-height:calc(100vh - 230px)}
-.steps{gap:10px;min-height:0;overflow:auto}
+canvas#out{max-height:380px}
+.steps{gap:10px}
 .step{padding:12px 16px}
 h2{font-size:20px;margin-bottom:8px}.num{width:28px;height:28px;font-size:16px}
 .choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -104,12 +104,12 @@ label.row{margin-top:8px}
 <header class="top">
   <a href="../" style="display:inline-flex;align-items:center;min-height:48px;font-weight:700;color:inherit;font-size:20px">← Back to Mom's Workbench</a>
   <h1>Picture Changer</h1>
-  <p>Change a picture into a different kind of file, and take away a plain background so it is ready for cutting. Your pictures never leave this computer.</p>
+  <p>Change the file type or take away the background. Pictures stay on this computer.</p>
 </header>
 <main>
   <section class="mat" id="mat" aria-label="Your picture">
     <div class="drop" id="drop" role="button" tabindex="0" aria-describedby="dropHelp">
-      <div><strong>Put your picture here</strong><span id="dropHelp" style="color:var(--soft)">Drag a picture onto the mat, or click here to pick one</span></div>
+      <div><strong>Drop a picture here</strong><span id="dropHelp" style="color:var(--soft)">or click to pick one</span></div>
     </div>
     <div class="view"><div><div class="check"><canvas id="out" aria-label="Preview of your changed picture"></canvas></div><p class="info" id="info"></p></div></div>
   </section>
@@ -118,7 +118,7 @@ label.row{margin-top:8px}
     <section class="step">
       <h2><span class="num">1</span>Pick a picture</h2>
       <input type="file" id="file" accept="image/*" class="sr" aria-label="Pick a picture">
-      <button class="btn" id="pick" type="button">Pick a picture from this computer</button>
+      <button class="btn" id="pick" type="button">Pick a picture</button>
       <p class="note" id="fname">No picture picked yet.</p>
     </section>
 
