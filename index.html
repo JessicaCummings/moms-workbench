@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mom's Workbench</title>
+<meta name="claude:search" content="A friendly home page of free craft tools, downloads and how-to videos, updated regularly by a family member. Big search box at the top, a large card for the newest thing with one big button, then tool tiles, lessons with videos, and an archive. Looks like a warm craft-table shop where every button is free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: clean, trustworthy, store-like (modeled on HP.com's public design patterns), but warm words for Mom.
+IDEA: a tidy product page where every item is free: cards, one clear primary button, calm grey bands.
+PICTURE: a cyan-gradient hero card for the newest drop.
+COLOUR and TYPE: white canvas, cool grey #f0f4f8 bands, accessible cyan #006a9c (HP cyan darkened to pass AA); Atkinson Hyperlegible only.
+LAYOUT: header bar, search, pill tabs, hero card, card grid on 8px spacing; one column under 700px.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10161c);--band:light-dark(#f0f4f8,#18212a);--ink:light-dark(#1c1c1c,#f2f5f8);--soft:light-dark(#5d6770,#b6c0ca);
+--card:light-dark(#ffffff,#1b252f);--line:light-dark(#e0e6ed,#2e3b48);
+--brand:light-dark(#006a9c,#33acdd);--brandHover:light-dark(#005d83,#5cc0e6);--onBrand:light-dark(#ffffff,#0b1218);
+--focus:light-dark(#1c1c1c,#ffffff);--shadow:0 8px 24px rgba(0,90,150,.10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:inherit;font-weight:700;line-height:1.12;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5vw,48px)}h2{font-size:clamp(26px,3.2vw,30px);margin-bottom:24px}h3{font-size:23px}
+.wrap{max-width:1180px;margin:auto;padding:0 max(4vw,16px)}
+.bar{border-bottom:1px solid var(--line);background:var(--bg)}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:72px}
+.logo{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--brand);color:var(--onBrand);font-weight:700;font-size:20px}
+.brand{font-weight:700;font-size:22px}
+header{padding:40px 0 32px;background:var(--band)}
+header p{margin:8px 0 24px;color:var(--soft);font-size:20px}
+.search{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:9999px;padding:0 24px;background:var(--card);max-width:720px;box-shadow:0 1px 3px rgba(0,90,150,.06)}
+.search svg{flex:none;color:var(--soft)}
+.search input{flex:1;border:0;background:transparent;font:inherit;font-size:20px;min-height:60px;color:var(--ink)}
+.search input:focus{outline:none}.search:focus-within{border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 25%,transparent)}
+.tabs{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
+.tab{font-weight:700;font-size:20px;min-height:56px;padding:8px 28px;border-radius:9999px;border:2px solid var(--brand);background:var(--card);color:var(--brand);text-decoration:none;display:inline-flex;align-items:center}
+.tab:hover{background:var(--band)}
+.tab[aria-current=page]{background:var(--brand);color:var(--onBrand)}
+.band{padding:48px 0 8px}
+.feat{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#006a9c,#003f5f);color:#fff;box-shadow:0 12px 32px rgba(0,90,150,.15)}
+.feat .body{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:14px;justify-content:center}
+.feat .art{min-height:280px;background:rgba(255,255,255,.08)!important;color:#fff!important}
+.feat h3{font-size:clamp(30px,4vw,42px)}.feat .date{color:#d7ecf7}
+.feat .go{background:#fff;color:#003f5f}.feat .go:hover{background:#e6f4fb}
+.badge{align-self:flex-start;font-size:15px;font-weight:700;background:#fff;color:#003f5f;border-radius:4px;padding:4px 10px}
+@media(max-width:700px){.feat{grid-template-columns:minmax(0,1fr)}.feat .art{min-height:160px;order:-1}}
+.art{display:grid;place-items:center}.art svg{width:min(140px,50%);height:auto}
+.date{font-size:16px;color:var(--soft)}
+.go{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;background:var(--brand);color:var(--onBrand);text-decoration:none;font-weight:700;font-size:20px;min-height:56px;padding:12px 32px;border-radius:9999px;align-self:flex-start;box-shadow:0 1px 3px rgba(0,90,150,.1)}
+.go:hover{background:var(--brandHover);box-shadow:0 4px 12px rgba(0,150,214,.25)}
+.go small{display:block;font-weight:400;font-size:15px;line-height:1.2}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;box-shadow:0 0 0 6px color-mix(in srgb,var(--brand) 35%,transparent)}
+section{margin:48px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s}
+.card:hover{box-shadow:var(--shadow)}
+.card .art{height:150px}
+.card .body{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card p{margin:0;color:var(--soft)}.card .go{margin-top:auto}
+.video{position:relative;aspect-ratio:16/9;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.list li{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--line);background:var(--card)}
+.list li:last-child{border-bottom:0}
+.list a{color:var(--brand);font-weight:700;font-size:20px}
+.empty{padding:24px;border:1px dashed var(--line);border-radius:12px;color:var(--soft);background:var(--card)}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--soft);font-size:17px}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span class="logo" aria-hidden="true">W</span><span class="brand">Mom’s Workbench</span></div></div>
+<header>
+  <div class="wrap">
+    <h1>Hi Mom!</h1>
+    <p>Everything I made for you is here. Every button is free.</p>
+    <label class="search" for="q">
+      <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Try “fonts”" aria-label="Search everything Jess made you">
+    </label>
+    <nav class="tabs" aria-label="Sections">
+      <a class="tab" href="#crafts" data-tab="crafts">Crafts</a>
+      <a class="tab" href="#help" data-tab="help">Computer help</a>
+      <a class="tab" href="#all" data-tab="all">Everything</a>
+    </nav>
+  </div>
+</header>
+
+<div class="band" id="newBand"><div class="wrap"><h2>New from Jess</h2><div id="feat"></div></div></div>
+
+<div class="wrap">
+  <section id="gridSec"><h2 id="gridTitle">My craft tools</h2><div class="grid" id="tools"></div></section>
+  <section id="allSec"><h2>Everything so far</h2><ul class="list" id="all"></ul></section>
+  <footer>Stuck on something? Call Jess. Love you!</footer>
+</div>
+
+<script src="drops.js"></script>
+<script>
+{
+const KIND={
+  tool:{bg:'#f6d9a8',fg:'#7a4a0a',icon:'<rect x="14" y="20" width="72" height="56" rx="6" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="36" cy="40" r="7" fill="currentColor"/><path d="M18 70l22-20 14 12 12-10 16 18" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>'},
+  website:{bg:'#cfe3f7',fg:'#1d4f8a',icon:'<rect x="10" y="16" width="80" height="64" rx="8" fill="none" stroke="currentColor" stroke-width="5"/><path d="M10 32h80" stroke="currentColor" stroke-width="5"/><circle cx="21" cy="24" r="3" fill="currentColor"/><circle cx="31" cy="24" r="3" fill="currentColor"/><path d="M28 50h44M28 62h30" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>'},
+  download:{bg:'#d6ecd9',fg:'#1f6b3d',icon:'<path d="M50 14v46M30 42l20 20 20-20" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 70v10h64V70" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>'},
+  lesson:{bg:'#f5cfd0',fg:'#8a1d2a',icon:'<rect x="10" y="18" width="80" height="60" rx="12" fill="none" stroke="currentColor" stroke-width="5"/><path d="M42 34l22 14-22 14z" fill="currentColor"/>'}
+};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ext=l=>/^https?:/i.test(l);
+const nice=d=>{const [y,m,dd]=String(d).split('-').map(Number);return y?new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):''};
+const art=k=>{const s=KIND[k]||KIND.website;return `<div class="art" style="background:var(--band);color:var(--brand)" aria-hidden="true"><svg viewBox="0 0 100 96">${s.icon}</svg></div>`};
+const btn=d=>`<a class="go" href="${esc(d.link)}"${ext(d.link)?' target="_blank" rel="noopener"':''}>${esc(d.button||'Open it')}${ext(d.link)?' <small>(opens a new page)</small>':''}</a>`;
+const vid=d=>d.video&&!/PUT_VIDEO/.test(d.video)?`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(d.video)}" title="Video: ${esc(d.title)}" allowfullscreen loading="lazy"></iframe></div>`:'';
+const card=d=>`<article class="card">${d.kind==='lesson'&&vid(d)?vid(d):art(d.kind)}<div class="body"><h3>${esc(d.title)}</h3><p>${esc(d.about)}</p>${btn(d)}</div></article>`;
+
+const items=(typeof DROPS!=='undefined'?DROPS:[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+
+const TABS={crafts:'My craft tools',help:'Computer help'};
+let tab='crafts',query='';
+const tabOf=d=>d.tab||'crafts';
+function draw(){
+  const q=query.trim().toLowerCase();
+  const hit=d=>!q||(d.title+' '+d.about+' '+d.kind).toLowerCase().includes(q);
+  const list=items.filter(d=>hit(d)&&(q||tab==='all'||tabOf(d)===tab));
+  for(const a of document.querySelectorAll('.tab')){if(a.dataset.tab===tab&&!q)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  const f=list[0];
+  document.getElementById('newBand').hidden=tab==='all'&&!q;
+  document.getElementById('feat').innerHTML=f?`<article class="feat"><div class="body"><span class="badge">New</span><span class="date">Added ${esc(nice(f.date))}</span><h3>${esc(f.title)}</h3><p style="margin:0;font-size:21px">${esc(f.about)}</p>${btn(f)}</div>${f.kind==='lesson'&&vid(f)?vid(f):art(f.kind)}</article>`
+    :`<p class="empty">${q?'Nothing matches “'+esc(q)+'”. Try a different word, or call Jess.':'Nothing here yet. Jess is working on it!'}</p>`;
+  const showGrid=!(tab==='all'&&!q)&&(list.length>0||!!q);
+  document.getElementById('gridSec').hidden=!showGrid;
+  document.getElementById('gridTitle').textContent=q?'Everything that matches':TABS[tab];
+  document.getElementById('tools').innerHTML=list.length?list.map(card).join(''):'<p class="empty">Nothing here yet. Jess is working on it!</p>';
+  document.getElementById('allSec').hidden=!(tab==='all'&&!q);
+  document.getElementById('all').innerHTML=items.map(d=>`<li><a href="${esc(d.link)}"${ext(d.link)?' target="_blank" rel="noopener"':''}>${esc(d.title)}</a><span class="date">${esc(nice(d.date))}</span></li>`).join('')||'<li>Nothing yet.</li>';
+}
+function route(){const h=location.hash.slice(1);tab=h in TABS||h==='all'?h:'crafts';draw()}
+window.addEventListener('hashchange',route);
+document.getElementById('q').addEventListener('input',e=>{query=e.target.value;draw()});
+route();
+}
+</script>
+</body>
+</html>

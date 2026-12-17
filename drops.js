@@ -1,0 +1,55 @@
+// ===============================================================
+//  MOM'S WORKBENCH: THE ONLY FILE YOU EDIT EACH WEEK
+//  To add something new: copy one block { ... }, paste it at the
+//  TOP of the list, change the words, save, then commit and push.
+//
+//  date   : "YYYY-MM-DD"  (newest shows first automatically)
+//  tab    : "crafts" or "help" (which tab it shows up on)
+//  kind   : "tool" (our own tools), "download", "website", or "lesson"
+//  title  : big name she sees
+//  about  : one plain sentence: what it does for HER
+//  button : the words on the button ("Get it free", "Open it", "Watch")
+//  link   : where the button goes (a web address, or a folder like "converter/")
+//  video  : (optional) a YouTube video id, the part after "watch?v="
+// ===============================================================
+const DROPS = [
+  {
+    date: "2026-12-25",
+    kind: "tool",
+    title: "Picture Changer",
+    about: "Turn any picture into PNG or JPG, and take away the white background so it is ready for your Cricut.",
+    button: "Open it",
+    link: "converter/",
+    tab: "crafts"
+  },
+  {
+    date: "2026-12-25",
+    kind: "website",
+    title: "Free Photoshop: Photopea",
+    about: "Works just like Photoshop, right in your web browser. Nothing to install, nothing to pay.",
+    button: "Open it free",
+    link: "https://www.photopea.com/",
+    tab: "crafts"
+  },
+  {
+    date: "2026-12-25",
+    kind: "website",
+    title: "Free fonts: Google Fonts",
+    about: "Type your words at the top and see them in hundreds of free fonts. Every font here is free to use on crafts you sell.",
+    button: "Find a font",
+    link: "https://fonts.google.com/",
+    tab: "crafts"
+  }
+
+  // EXAMPLE OF A LESSON (remove the two slashes on each line to use it):
+  // ,{
+  //   date: "2027-01-08",
+  //   tab: "help",
+  //   kind: "lesson",
+  //   title: "Keep all your passwords in one safe place",
+  //   about: "Bitwarden is a free password keeper. Watch the video, then click the button to get it.",
+  //   button: "Get Bitwarden free",
+  //   link: "https://bitwarden.com/download/",
+  //   video: "PUT_VIDEO_ID_HERE"
+  // }
+];
