@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picture Changer</title>
+<meta name="claude:search" content="A Windows 11 style picture tool with a left navigation pane. Pick pictures, then change their type (PNG, JPG, WebP), make them smaller, turn or flip them, cut a circle or square for ornaments, or remove a plain background. Everything runs on the computer.">
+<meta name="description" content="Change picture types, sizes and shapes on this computer. Nothing is uploaded.">
+<meta name="theme-color" content="#f3f3f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#202020" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+/* Windows 11 (Fluent) look: Mica-grey window, white cards, 1px strokes, blue accent, Segoe UI. */
+:root{
+  --bg:#f3f3f3; --card:#ffffff; --card2:#f9f9f9; --stroke:#d9d9d9; --stroke-strong:#8a8a8a;
+  --text:#1a1a1a; --text2:#545454; --accent:#005fb8; --accent-hover:#0a4f94; --on-accent:#ffffff;
+  --subtle:rgba(0,0,0,.055); --subtle2:rgba(0,0,0,.09); --good:#0f7b0f; --bad:#c42b1c;
+  --checker:#e9e9e9;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#202020; --card:#2b2b2b; --card2:#323232; --stroke:#454545; --stroke-strong:#9a9a9a;
+  --text:#ffffff; --text2:#cfcfcf; --accent:#60cdff; --accent-hover:#8ad9ff; --on-accent:#000000;
+  --subtle:rgba(255,255,255,.07); --subtle2:rgba(255,255,255,.11); --good:#6ccb5f; --bad:#ff99a4;
+  --checker:#3a3a3a;
+}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font:18px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-weight:600;margin:0}
+h1{font-size:34px;line-height:1.2}
+h2{font-size:22px;margin-bottom:6px}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--text);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--card);padding:10px 16px;z-index:9}
+.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.shell{display:grid;grid-template-columns:300px 1fr;min-height:100%}
+/* Navigation pane, like Windows Settings */
+nav{padding:20px 12px;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 12px 18px;font-size:18px;font-weight:600}
+.brand img{width:32px;height:32px}
+.navbtn{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:8px 14px;border:0;border-radius:6px;background:transparent;text-align:left;cursor:pointer;font-size:18px}
+.navbtn:hover{background:var(--subtle)}
+.navbtn[aria-current="page"]{background:var(--subtle2);font-weight:600}
+.navbtn[aria-current="page"]::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:2px;background:var(--accent)}
+.navbtn svg{width:24px;height:24px;flex:none}
+.navsep{height:1px;background:var(--stroke);margin:10px 8px}
+
+main{padding:28px 40px 60px;max-width:1100px}
+.page-head{margin-bottom:20px}
+.page-head p{color:var(--text2);margin-top:6px;max-width:60ch}
+
+.card{background:var(--card);border:1px solid var(--stroke);border-radius:8px;padding:20px 22px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.grow{flex:1;min-width:200px}
+.desc{color:var(--text2);font-size:16px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 24px;border-radius:6px;border:1px solid var(--stroke);background:var(--card2);cursor:pointer;font-size:18px;font-weight:600}
+.btn:hover{background:var(--subtle2)}
+.btn.accent{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.btn.accent:hover{background:var(--accent-hover)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{width:22px;height:22px}
+.btn.small{min-height:44px;padding:6px 16px;font-weight:400}
+
+/* Pictures tray */
+.drop{border:2px dashed var(--stroke-strong);border-radius:8px;padding:22px;text-align:center;color:var(--text2)}
+.drop.over{border-color:var(--accent);background:var(--subtle)}
+.thumbs{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;list-style:none;padding:0}
+.thumb{position:relative}
+.thumb button.pick{display:block;width:104px;height:104px;padding:4px;border:2px solid var(--stroke);border-radius:8px;background:var(--checker);cursor:pointer}
+.thumb button.pick[aria-pressed="true"]{border-color:var(--accent);border-width:3px}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.thumb .x{position:absolute;top:-10px;right:-10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--stroke-strong);background:var(--card);cursor:pointer;display:grid;place-items:center;padding:0}
+.thumb .x svg{width:16px;height:16px}
+
+/* Home task tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:6px;text-align:left;padding:20px;border:1px solid var(--stroke);border-radius:8px;background:var(--card);cursor:pointer;min-height:150px}
+.tile:hover{background:var(--card2);border-color:var(--stroke-strong)}
+.tile svg{width:36px;height:36px;color:var(--accent);margin-bottom:6px}
+.tile b{font-size:20px}
+.tile span{color:var(--text2);font-size:16px}
+
+/* Option cards (radio groups) */
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:600;font-size:20px;padding:0;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--stroke);border-radius:8px;background:var(--card2);cursor:pointer}
+.opt:hover{border-color:var(--stroke-strong)}
+.opt:has(input:checked){border:2px solid var(--accent);padding:13px 15px}
+.opt input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--accent);flex:none}
+.opt span{display:block;color:var(--text2);font-size:16px}
+.check{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--accent)}
+label.lbl{display:block;font-weight:600;margin:14px 0 4px}
+input[type=range]{width:100%;max-width:520px;height:36px;accent-color:var(--accent)}
+.tools-row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Preview */
+.preview{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pane{background:var(--card2);border:1px solid var(--stroke);border-radius:8px;padding:12px}
+.pane h3{font-size:16px;font-weight:600;color:var(--text2);margin-bottom:8px}
+.stage{background:repeating-conic-gradient(var(--checker) 0 25%,transparent 0 50%) 0 0/20px 20px;border-radius:4px;display:grid;place-items:center;height:300px;overflow:hidden}
+.stage canvas,.stage img{max-width:100%;max-height:300px;display:block}
+.meta{color:var(--text2);font-size:16px;margin-top:8px}
+
+/* Save bar */
+.savebar{position:sticky;bottom:0;background:var(--bg);padding:14px 0 6px;margin-top:8px;border-top:1px solid var(--stroke)}
+.msg{margin-top:10px;font-weight:600}
+.msg.ok{color:var(--good)} .msg.bad{color:var(--bad)}
+.hide{display:none!important}
+
+@media (max-width:820px){
+  .shell{grid-template-columns:1fr}
+  nav{flex-direction:row;overflow-x:auto;padding:10px;border-bottom:1px solid var(--stroke)}
+  .brand,.navsep{display:none}
+  .navbtn{white-space:nowrap;width:auto}
+  main{padding:20px 16px 60px}
+  .preview{grid-template-columns:1fr}
+}
+/* Windows contrast themes */
+@media (forced-colors:active){
+  .navbtn[aria-current="page"]::before{background:Highlight}
+  .btn,.opt,.tile,.card,.thumb button.pick{border:1px solid ButtonText}
+  .opt:has(input:checked),.thumb button.pick[aria-pressed="true"]{border:3px solid Highlight}
+  .stage{background:Canvas}
+}
+@media (prefers-reduced-motion:no-preference){.navbtn,.btn,.tile,.opt{transition:background .12s,border-color .12s}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the tools</a>
+<div class="shell">
+  <nav aria-label="Tools">
+    <div class="brand"><img src="icon-192.png" alt="">Picture Changer</div>
+    <button class="navbtn" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Home</button>
+    <div class="navsep" role="separator"></div>
+    <button class="navbtn" data-go="convert"></button>
+    <button class="navbtn" data-go="resize"></button>
+    <button class="navbtn" data-go="rotate"></button>
+    <button class="navbtn" data-go="shape"></button>
+    <button class="navbtn" data-go="background"></button>
+    <div class="navsep" role="separator"></div>
+    <button class="navbtn" data-go="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg>Help</button>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <div class="page-head">
+      <h1 id="title">Picture Changer</h1>
+      <p id="lede"></p>
+    </div>
+
+    <!-- Home -->
+    <section id="home">
+      <div class="tiles" id="tiles"></div>
+      <p class="desc" style="margin-top:18px">Everything happens on this computer. Your pictures are never uploaded, and your originals are never changed.</p>
+    </section>
+
+    <!-- Help -->
+    <section id="help" class="hide">
+      <div class="card"><h2>Open a picture straight into Picture Changer</h2><p>Right-click a picture in File Explorer, choose <b>Open with</b>, then <b>Picture Changer</b>.</p></div>
+      <div class="card"><h2>Where did my new picture go?</h2><p>When you press Save, Windows asks where to put it. If you pick several pictures, you choose a folder and they all go there. New pictures have a word added to the end of the name, like <b>flower-circle.png</b>, so they never replace your original.</p></div>
+      <div class="card"><h2>Which type should I pick?</h2><p><b>PNG</b> for Cricut and anything with see-through parts. <b>JPG</b> for photos, email and printing. <b>WebP</b> is what Facebook often gives you; change it to PNG or JPG so Photoshop and Cricut can open it.</p></div>
+      <div class="card"><h2>It says it can't open my picture</h2><p>Photos from an iPhone (HEIC) can't be opened here yet. Ask the sender to email it, which usually turns it into a JPG.</p></div>
+    </section>
+
+    <!-- A tool page (shared layout, filled in per tool) -->
+    <section id="tool" class="hide">
+      <div class="card">
+        <h2 id="pics-h">1. Pick your pictures</h2>
+        <div class="drop" id="drop">
+          <div class="row" style="justify-content:center">
+            <button class="btn accent" id="add" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add pictures</button>
+            <span>or drag them here</span>
+          </div>
+        </div>
+        <input type="file" id="file" accept="image/*,.heic,.heif" multiple class="sr" tabindex="-1" aria-hidden="true">
+        <ul class="thumbs" id="thumbs" aria-label="Pictures you picked"></ul>
+        <p class="desc" id="count" role="status"></p>
+      </div>
+
+      <div class="card">
+        <h2>2. Choose how to change them</h2>
+        <div id="settings"></div>
+      </div>
+
+      <div class="card" id="previewCard">
+        <h2>3. Check it</h2>
+        <div class="preview">
+          <div class="pane"><h3>Before</h3><div class="stage" id="beforeStage"></div></div>
+          <div class="pane"><h3>After</h3><div class="stage"><canvas id="after" role="img" aria-label="Preview of the changed picture"></canvas></div><p class="meta" id="meta"></p></div>
+        </div>
+      </div>
+
+      <div class="savebar">
+        <button class="btn accent" id="save" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg><span id="saveLabel">Save</span></button>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const I={ // simple line icons
+  convert:'<path d="M4 7h13l-3-3M20 17H7l3 3"/>',
+  resize:'<rect x="3" y="9" width="12" height="12" rx="1"/><path d="M13 3h8v8M21 3l-8 8"/>',
+  rotate:'<path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/>',
+  shape:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/>',
+  background:'<path d="M4 20 10 9l4 6 2-3 4 8z"/><path d="M3 4h2M8 4h2M13 4h2M18 4h2"/>'
+};
+const svg=(k,w=1.6)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+
+const TOOLS={
+  convert:{name:'Change picture type',short:'Change type',lede:'Turn a picture into a PNG, JPG or WebP. Handy for pictures saved from Facebook.',save:'Save new pictures',suffix:'converted'},
+  resize:{name:'Make pictures smaller',short:'Make smaller',lede:'Shrink pictures for email or printing. They keep their shape.',save:'Save smaller pictures',suffix:'smaller'},
+  rotate:{name:'Turn or flip pictures',short:'Turn or flip',lede:'Fix pictures that are sideways or upside down, or flip them like a mirror.',save:'Save turned pictures',suffix:'turned'},
+  shape:{name:'Cut a circle or square',short:'Circle or square',lede:'Cut the middle of a picture into a circle or square. Sized for 3.75 inch ornaments.',save:'Save cut pictures',suffix:'circle'},
+  background:{name:'Remove a plain background',short:'Remove background',lede:'Make a white or solid-color background see-through, ready for Cricut.',save:'Save see-through pictures',suffix:'no-background'}
+};
+
+// ---------- state ----------
+const S={tool:'home',pics:[],sel:0,
+  fmt:'png',size:'1500',turn:0,flipH:false,flipV:false,
+  shape:'circle',shapeSize:'ornament',tol:18,inside:false};
+const LS='pc-settings';
+try{Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'),{tool:'home',pics:[],sel:0})}catch{}
+const remember=()=>{const {tool,pics,sel,...keep}=S;localStorage.setItem(LS,JSON.stringify(keep))};
+
+// ---------- navigation ----------
+document.querySelectorAll('.navbtn').forEach(b=>{
+  const t=TOOLS[b.dataset.go];if(t)b.innerHTML=svg(b.dataset.go)+t.short;
+  b.onclick=()=>go(b.dataset.go,true);
+});
+$('tiles').innerHTML=Object.entries(TOOLS).map(([k,t])=>`<button class="tile" data-go="${k}" type="button">${svg(k,1.4)}<b>${t.name}</b><span>${t.lede}</span></button>`).join('');
+$('tiles').onclick=e=>{const b=e.target.closest('.tile');if(b)go(b.dataset.go,true)};
+
+function go(tool,focus){
+  S.tool=tool;
+  document.querySelectorAll('.navbtn').forEach(b=>b.dataset.go===tool?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $('home').classList.toggle('hide',tool!=='home');
+  $('help').classList.toggle('hide',tool!=='help');
+  $('tool').classList.toggle('hide',!TOOLS[tool]);
+  const t=TOOLS[tool];
+  $('title').textContent=t?t.name:tool==='help'?'Help':'What would you like to do?';
+  $('lede').textContent=t?t.lede:tool==='help'?'Answers to common questions.':'Pick a job below. You can add several pictures at once.';
+  document.title=(t?t.name+' – ':'')+'Picture Changer';
+  if(t){$('saveLabel').textContent=t.save;buildSettings();say('');render()}
+  if(focus)$('main').focus();
+  history.replaceState(null,'',tool==='home'?location.pathname:'#'+tool);
+}
+
+// ---------- settings per tool ----------
+const radio=(name,legend,items,val)=>`<fieldset><legend>${legend}</legend><div class="opts">${items.map(([v,b,s])=>
+  `<label class="opt"><input type="radio" name="${name}" value="${v}" ${v===val?'checked':''}><div><b>${b}</b><span>${s}</span></div></label>`).join('')}</div></fieldset>`;
+
+function buildSettings(){
+  const el=$('settings');
+  if(S.tool==='convert'){
+    el.innerHTML=radio('fmt','Change them to',[
+      ['png','PNG','Best for Cricut. Keeps see-through parts.'],
+      ['jpg','JPG','Photos, email and printing. Smallest file.'],
+      ['webp','WebP','For websites. Most programs can\'t open it.']],S.fmt);
+  }else if(S.tool==='resize'){
+    el.innerHTML=radio('size','How big',[
+      ['3000','Large','3000 wide. Good for big prints.'],
+      ['1500','Medium','1500 wide. Good for most things.'],
+      ['800','Small, for email','800 wide. Quick to send.'],
+      ['ornament','Ornament print','1125 wide: 3.75 inches at print quality.']],S.size);
+  }else if(S.tool==='rotate'){
+    el.innerHTML=`<div class="tools-row" role="group" aria-label="Turn and flip">
+      <button class="btn" type="button" data-act="left">${svg('rotate',1.8).replace('<svg','<svg style="transform:scaleX(-1)"')}Turn left</button>
+      <button class="btn" type="button" data-act="right">${svg('rotate',1.8)}Turn right</button>
+      <button class="btn" type="button" data-act="flipH" aria-pressed="${S.flipH}">Flip side to side</button>
+      <button class="btn" type="button" data-act="flipV" aria-pressed="${S.flipV}">Flip upside down</button>
+      <button class="btn small" type="button" data-act="reset">Start over</button></div>
+      <p class="desc" style="margin-top:10px" id="turnState"></p>`;
+  }else if(S.tool==='shape'){
+    el.innerHTML=radio('shape','Shape',[
+      ['circle','Circle','Outside the circle is see-through.'],
+      ['square','Square','Cut the middle into a square.']],S.shape)
+     +'<div style="height:14px"></div>'+radio('shapeSize','Size',[
+      ['ornament','3.75 inch ornament','1125 × 1125, print quality.'],
+      ['full','Biggest possible','Keeps all the detail.']],S.shapeSize)
+     +`<p class="desc" style="margin-top:14px">Move and zoom the picture you're looking at:</p>
+      <label class="lbl" for="zoom">Zoom in</label><input type="range" id="zoom" min="100" max="400" step="5">
+      <label class="lbl" for="mx">Move left or right</label><input type="range" id="mx" min="-100" max="100">
+      <label class="lbl" for="my">Move up or down</label><input type="range" id="my" min="-100" max="100">`;
+    syncCrop();
+  }else if(S.tool==='background'){
+    el.innerHTML=`<p>The background color is found from the corners of each picture.</p>
+      <label class="lbl" for="tol">How much to take away</label>
+      <input type="range" id="tol" min="2" max="60" value="${S.tol}" aria-describedby="tolHelp">
+      <p class="desc" id="tolHelp">Slide right if some background is left behind. Slide left if parts of your design disappear.</p>
+      <label class="check" style="margin-top:8px"><input type="checkbox" id="inside" ${S.inside?'checked':''}> Also clear the same color inside letters and shapes</label>
+      <p class="desc">Saved as PNG so the see-through parts stay see-through.</p>`;
+  }
+  updateTurnState();
+}
+$('settings').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.type==='radio')S[t.name]=t.value;
+  if(t.id==='inside')S.inside=t.checked;
+  remember();render();
+});
+let deb;
+$('settings').addEventListener('input',e=>{
+  const t=e.target;if(t.type!=='range')return;
+  if(t.id==='tol'){S.tol=+t.value;remember();clearTimeout(deb);deb=setTimeout(render,120);return}
+  const p=S.pics[S.sel];if(!p)return;
+  p.crop[{zoom:'z',mx:'x',my:'y'}[t.id]]=+t.value;render();
+});
+$('settings').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act;
+  if(a==='left')S.turn=(S.turn+270)%360;
+  if(a==='right')S.turn=(S.turn+90)%360;
+  if(a==='flipH'){S.flipH=!S.flipH;b.setAttribute('aria-pressed',S.flipH)}
+  if(a==='flipV'){S.flipV=!S.flipV;b.setAttribute('aria-pressed',S.flipV)}
+  if(a==='reset'){S.turn=0;S.flipH=S.flipV=false;buildSettings()}
+  remember();updateTurnState();render();
+});
+function updateTurnState(){
+  const el=$('turnState');if(!el)return;
+  const parts=[];if(S.turn)parts.push(S.turn===90?'turned right':S.turn===180?'turned upside down':'turned left');
+  if(S.flipH)parts.push('flipped side to side');if(S.flipV)parts.push('flipped upside down');
+  el.textContent=parts.length?'Right now: '+parts.join(', ')+'.':'Right now: no change yet.';
+}
+function syncCrop(){
+  const p=S.pics[S.sel],c=p?p.crop:{z:100,x:0,y:0};
+  if(!$('zoom'))return;
+  $('zoom').value=c.z;$('mx').value=c.x;$('my').value=c.y;
+  for(const id of['zoom','mx','my'])$(id).disabled=!p;
+}
+
+// ---------- adding pictures ----------
+$('add').onclick=()=>$('file').click();
+$('file').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+const drop=$('drop');
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
+drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');addFiles(e.dataTransfer.files)};
+document.addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.length&&TOOLS[S.tool])addFiles(f)});
+
+async function addFiles(list){
+  let bad=0,heic=0;
+  for(const file of list){
+    const isHeic=/\.(heic|heif)$/i.test(file.name);
+    if(!file.type.startsWith('image/')&&!isHeic){bad++;continue}
+    try{
+      const url=URL.createObjectURL(file);
+      const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+      S.pics.push({name:file.name,base:file.name.replace(/\.[^.]+$/,'')||'picture',type:file.type,url,img,crop:{z:100,x:0,y:0}});
+    }catch{isHeic?heic++:bad++}
+  }
+  if(S.pics.length&&S.sel>=S.pics.length)S.sel=0;
+  if(heic)say('iPhone photos (HEIC) can\'t be opened here yet. Ask the sender to email it, which usually turns it into a JPG.',true);
+  else if(bad)say(bad===1?'One file wasn\'t a picture, so it was skipped.':bad+' files weren\'t pictures, so they were skipped.',true);
+  else say('');
+  showThumbs();render();
+}
+function showThumbs(){
+  $('thumbs').innerHTML=S.pics.map((p,i)=>`<li class="thumb">
+    <button class="pick" type="button" aria-pressed="${i===S.sel}" data-i="${i}" title="${esc(p.name)}"><img src="${p.url}" alt="${esc(p.name)}"></button>
+    <button class="x" type="button" data-rm="${i}" aria-label="Take away ${esc(p.name)}"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button></li>`).join('');
+  const n=S.pics.length;
+  $('count').textContent=n?`${n} picture${n>1?'s':''} picked.${n>1?' Click one to preview it.':''}`:'';
+  $('save').disabled=!n;
+  syncCrop();
+}
+$('thumbs').onclick=e=>{
+  const pk=e.target.closest('[data-i]'),rm=e.target.closest('[data-rm]');
+  if(pk){S.sel=+pk.dataset.i;showThumbs();render();$('thumbs').querySelector(`[data-i="${S.sel}"]`).focus()}
+  if(rm){const i=+rm.dataset.rm;URL.revokeObjectURL(S.pics[i].url);S.pics.splice(i,1);
+    if(S.sel>=S.pics.length)S.sel=Math.max(0,S.pics.length-1);showThumbs();render();(S.pics.length?$('thumbs').querySelector('.pick'):$('add')).focus()}
+};
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+// ---------- the picture work ----------
+function outFormat(p){
+  if(S.tool==='convert')return S.fmt;
+  if(S.tool==='shape'||S.tool==='background')return 'png';
+  return p.type==='image/jpeg'?'jpg':p.type==='image/webp'?'webp':'png';
+}
+const MIME={png:'image/png',jpg:'image/jpeg',webp:'image/webp'};
+
+function process(p,preview){
+  const img=p.img,W=img.naturalWidth,H=img.naturalHeight;
+  const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
+  if(S.tool==='resize'){
+    const max=S.size==='ornament'?1125:+S.size;let w=W,h=H;
+    if(w>max){h=Math.round(h*max/w);w=max}
+    c.width=w;c.height=h;x.imageSmoothingQuality='high';x.drawImage(img,0,0,w,h);
+  }else if(S.tool==='rotate'){
+    const side=S.turn%180!==0;c.width=side?H:W;c.height=side?W:H;
+    x.translate(c.width/2,c.height/2);x.rotate(S.turn*Math.PI/180);x.scale(S.flipH?-1:1,S.flipV?-1:1);
+    x.drawImage(img,-W/2,-H/2);
+  }else if(S.tool==='shape'){
+    const {z,x:mx,y:my}=p.crop,side=Math.min(W,H)/(z/100);
+    const sx=(W-side)/2*(1+mx/100),sy=(H-side)/2*(1+my/100);
+    const out=S.shapeSize==='ornament'?1125:Math.round(side);
+    c.width=c.height=out;x.imageSmoothingQuality='high';
+    if(S.shape==='circle'){x.beginPath();x.arc(out/2,out/2,out/2,0,Math.PI*2);x.clip()}
+    x.drawImage(img,sx,sy,side,side,0,0,out,out);
+  }else{
+    c.width=W;c.height=H;x.drawImage(img,0,0);
+    if(S.tool==='background')clearBg(x,W,H);
+  }
+  if(outFormat(p)==='jpg'){x.globalCompositeOperation='destination-over';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}
+  return c;
+}
+
+function clearBg(x,w,h){
+  const im=x.getImageData(0,0,w,h),d=im.data,n=w*h;
+  // background color = the corner color that most corners agree on
+  const corner=i=>[d[i*4],d[i*4+1],d[i*4+2],d[i*4+3]];
+  const pts=[0,w-1,(h-1)*w,n-1].map(corner),dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])/4.41;
+  const bg=pts.sort((a,b)=>pts.filter(q=>dist(b,q)<30).length-pts.filter(q=>dist(a,q)<30).length)[0];
+  const tol=S.tol,near=i=>{const k=i*4;return d[k+3]<20||Math.hypot(d[k]-bg[0],d[k+1]-bg[1],d[k+2]-bg[2])/4.41<=tol};
+  if(S.inside){for(let i=0;i<n;i++)if(near(i))d[i*4+3]=0}
+  else{ // spread in from the edges so the same color inside the design is kept
+    const seen=new Uint8Array(n),st=[];
+    for(let i=0;i<w;i++)st.push(i,(h-1)*w+i);for(let j=0;j<h;j++)st.push(j*w,j*w+w-1);
+    while(st.length){const i=st.pop();if(seen[i])continue;seen[i]=1;if(!near(i))continue;d[i*4+3]=0;
+      const px=i%w;if(px>0)st.push(i-1);if(px<w-1)st.push(i+1);if(i>=w)st.push(i-w);if(i<n-w)st.push(i+w)}
+  }
+  x.putImageData(im,0,0);
+}
+
+function render(){
+  const p=S.pics[S.sel],after=$('after'),ax=after.getContext('2d');
+  $('previewCard').classList.toggle('hide',!p);
+  if(!p||!TOOLS[S.tool])return;
+  $('beforeStage').innerHTML=`<img src="${p.url}" alt="${esc(p.name)}, before">`;
+  // preview on a smaller copy for speed
+  const big=Math.max(p.img.naturalWidth,p.img.naturalHeight),k=Math.min(1,1400/big);
+  const small=k<1?shrink(p,k):p;
+  const c=process(small,true);
+  after.width=c.width;after.height=c.height;ax.clearRect(0,0,c.width,c.height);ax.drawImage(c,0,0);
+  const full=k<1&&!(S.tool==='shape'&&S.shapeSize==='ornament')&&S.tool!=='resize'?scaleDims(c,1/k):dimsFor(p,c,k);
+  $('meta').textContent=`${full[0]} × ${full[1]} · saves as ${p.base}-${suffix()}.${outFormat(p)}`;
+}
+function dimsFor(p,c,k){
+  if(S.tool==='resize'){const max=S.size==='ornament'?1125:+S.size,W=p.img.naturalWidth,H=p.img.naturalHeight;return W>max?[max,Math.round(H*max/W)]:[W,H]}
+  if(S.tool==='shape'&&S.shapeSize==='ornament')return[1125,1125];
+  return[c.width,c.height];
+}
+const scaleDims=(c,f)=>[Math.round(c.width*f),Math.round(c.height*f)];
+function shrink(p,k){
+  const c=document.createElement('canvas');c.width=Math.round(p.img.naturalWidth*k);c.height=Math.round(p.img.naturalHeight*k);
+  c.getContext('2d').drawImage(p.img,0,0,c.width,c.height);
+  c.naturalWidth=c.width;c.naturalHeight=c.height;
+  return {...p,img:c};
+}
+const suffix=()=>S.tool==='shape'?S.shape:TOOLS[S.tool].suffix;
+
+// ---------- saving ----------
+function say(t,bad){const m=$('msg');m.textContent=t;m.className='msg'+(t?bad?' bad':' ok':'')}
+$('save').onclick=async()=>{
+  const pics=S.pics;if(!pics.length)return;
+  $('save').disabled=true;
+  try{
+    const files=[];
+    for(const p of pics){
+      const c=process(p,false),fmt=outFormat(p);
+      const blob=await new Promise(r=>c.toBlob(r,MIME[fmt],.92));
+      if(!blob)throw new Error('format');
+      files.push({name:`${p.base}-${suffix()}.${fmt}`,blob,fmt});
+    }
+    await saveFiles(files);
+  }catch(e){
+    if(e&&(e.name==='AbortError'||e.code==='declined'))say('Not saved. Press Save again when you\'re ready.',true);
+    else if(e&&e.message==='format')say('This computer can\'t make that type of file. Try PNG.',true);
+    else say('Something went wrong while saving. Please try again.',true);
+  }finally{$('save').disabled=!S.pics.length}
+};
+async function saveFiles(files){
+  if(window.claude&&window.claude.use){ // inside the Claude preview
+    const dl=await window.claude.use('downloads');
+    for(const f of files)await dl.save({filename:f.name,data:f.blob});
+    return say(files.length===1?`Saved "${files[0].name}".`:`Saved ${files.length} pictures.`);
+  }
+  // Windows' own Save dialog when the browser allows it (Edge and Chrome do)
+  if(files.length===1&&window.showSaveFilePicker){
+    const f=files[0];
+    const h=await showSaveFilePicker({suggestedName:f.name,startIn:'pictures',types:[{description:f.fmt.toUpperCase()+' picture',accept:{[MIME[f.fmt]]:['.'+f.fmt]}}]});
+    const w=await h.createWritable();await w.write(f.blob);await w.close();
+    return say(`Saved "${h.name}".`);
+  }
+  if(files.length>1&&window.showDirectoryPicker){
+    say('Choose the folder for your new pictures.');
+    const dir=await showDirectoryPicker({mode:'readwrite',startIn:'pictures'});
+    for(const f of files){
+      const name=await freeName(dir,f.name);
+      const w=await (await dir.getFileHandle(name,{create:true})).createWritable();await w.write(f.blob);await w.close();
+    }
+    return say(`Saved ${files.length} pictures in the "${dir.name}" folder.`);
+  }
+  for(const f of files){ // fallback: Downloads folder
+    const a=document.createElement('a');a.href=URL.createObjectURL(f.blob);a.download=f.name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000);await new Promise(r=>setTimeout(r,300));
+  }
+  say(files.length===1?`Saved "${files[0].name}" in your Downloads folder.`:`Saved ${files.length} pictures in your Downloads folder.`);
+}
+async function freeName(dir,name){ // never overwrite: add (2), (3)...
+  const m=name.match(/^(.*?)(\.[^.]+)$/);let n=name,i=2;
+  while(true){try{await dir.getFileHandle(n);n=`${m[1]} (${i++})${m[2]}`}catch{return n}}
+}
+
+// ---------- opened from File Explorer ("Open with") ----------
+if('launchQueue' in window)launchQueue.setConsumer(async params=>{
+  if(!params.files?.length)return;
+  const files=await Promise.all(params.files.map(h=>h.getFile()));
+  if(!TOOLS[S.tool])go('convert');
+  addFiles(files);
+});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+
+go(TOOLS[location.hash.slice(1)]||location.hash==='#help'?location.hash.slice(1):'home');
+})();
+</script>
+</body>
+</html>
