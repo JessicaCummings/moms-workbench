@@ -14,6 +14,7 @@
 //  image  : (optional) picture on the tile, a file in the images/ folder,
 //           like "images/fonts.svg" (a .png or .jpg works too)
 //  demo   : (optional) a moving picture shown when this is the big "New" tile
+//  outside: (optional) true if the page sends her to another website (shows a small arrow)
 // ===============================================================
 const DROPS = [
   {
@@ -31,8 +32,18 @@ const DROPS = [
     kind: "website",
     title: "Font Finder",
     about: "Saw words you love on a sign or a shirt? Upload a photo of them and it tells you the name of the font. Free.",
-    link: "https://www.myfonts.com/pages/whatthefont",
+    link: "lessons/font-finder/",
+    outside: true,
     image: "images/font-finder.svg",
+    tab: "crafts"
+  },
+  {
+    date: "2026-12-25",
+    kind: "tool",
+    title: "Material Helper",
+    about: "Pick what you're making, like a shirt, car decal or tumbler. It tells you which vinyl and transfer tape to use.",
+    link: "material-helper/",
+    image: "images/material-helper.svg",
     tab: "crafts"
   },
   {
@@ -49,7 +60,8 @@ const DROPS = [
     kind: "website",
     title: "Free fonts: Google Fonts",
     about: "Type your words at the top and see them in hundreds of free fonts. Every font here is free to use on crafts you sell.",
-    link: "https://fonts.google.com/",
+    link: "lessons/google-fonts/",
+    outside: true,
     image: "images/fonts.svg",
     tab: "crafts"
   }
@@ -61,6 +73,16 @@ const DROPS = [
     about: "A free phone app. Type what you need and it shows which stores have it on sale this week.",
     link: "lessons/flipp/",
     image: "images/flipp.svg",
+    tab: "life"
+  }
+
+  ,{
+    date: "2026-12-25",
+    kind: "lesson",
+    title: "Password Helper",
+    about: "Move the passwords from your binder into Bitwarden, a free password keeper. Then you only remember one.",
+    link: "lessons/passwords/",
+    image: "images/passwords.svg",
     tab: "life"
   }
 

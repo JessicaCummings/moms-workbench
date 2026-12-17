@@ -56,6 +56,8 @@ section{margin:48px 0}
 .tile h3{font-size:22px}
 .tile p{margin:0;color:var(--soft);font-size:17px;line-height:1.4}
 .tile small{color:var(--brand);font-size:16px;font-weight:700;margin-top:4px}
+.tile .out{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;background:var(--card);color:var(--brand);display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,30,60,.25);z-index:1}
+.tile .out svg{width:22px;height:22px}
 .tile .new{position:absolute;top:12px;left:12px;background:var(--brand);color:var(--onBrand);font-weight:700;font-size:15px;border-radius:9999px;padding:4px 12px}
 .feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;background:#006a9c;color:#fff;text-decoration:none;border:2px solid transparent}
 .feat:hover{border-color:var(--ink)}
@@ -125,6 +127,13 @@ dialog .close{margin-top:16px;min-height:52px;padding:8px 40px;border:0;border-r
 main{padding:20px 16px 40px}
 main header h1{font-size:32px}
 }
+.wb-search{display:flex;align-items:center;gap:10px;border:1px solid var(--soft);border-radius:9999px;padding:0 18px;background:var(--card);width:min(340px,100%);margin:0}
+.wb-search svg{width:22px;height:22px;flex:none;color:var(--soft)}
+.wb-search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:18px;min-height:48px;color:var(--ink)}
+.wb-search input:focus{outline:none}.wb-search:focus-within{border-color:var(--brand);outline:3px solid var(--brand);outline-offset:1px}
+@media(max-width:1100px){.wb-search{order:4;width:100%}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.modes{margin:0 auto}
 </style>
 </head>
 <body>
@@ -135,6 +144,7 @@ main header h1{font-size:32px}
     <a class="tab" href="#crafts" data-tab="crafts"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>Craft Mode</a>
     <a class="tab" href="#life" data-tab="life"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Life Mode</a>
   </nav>
+  <form class="wb-search" role="search" onsubmit="return false"><label for="q" class="sr">Search everything Jess made you</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><input id="q" name="q" type="search" placeholder="Search"></form>
   <div class="tools">
     <button class="ibtn" id="phone" type="button" aria-label="Open on my phone" title="Open on my phone"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></button>
     <button class="ibtn" id="mode" type="button" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
@@ -144,10 +154,6 @@ main header h1{font-size:32px}
   <header>
     <h1>Hi Mom!</h1>
     <p>Everything I made for you is here. Coded with love.</p>
-    <label class="search" for="q">
-      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
-      <input id="q" type="search" placeholder="Try “fonts”" aria-label="Search everything Jess made you">
-    </label>
   </header>
   <section id="newBand"><h2>New from Jess</h2><div id="feat"></div></section>
   <section id="gridSec"><h2 id="gridTitle">My craft tools</h2><div class="apps" id="tools"></div></section>
@@ -189,7 +195,7 @@ const art=k=>{const s=KIND[k]||KIND.website;return `<div class="art" style="back
 const btn=d=>`<a class="go" href="${esc(d.link)}"${ext(d.link)?' target="_blank" rel="noopener"':''}>Open${ext(d.link)?' <small>(opens a new page)</small>':''}</a>`;
 const vid=d=>d.video&&!/PUT_VIDEO/.test(d.video)?`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(d.video)}" title="Video: ${esc(d.title)}" allowfullscreen loading="lazy"></iframe></div>`:'';
 const pic=d=>d.image?`<div class="pic"><img src="${esc(d.image)}" alt="" loading="lazy"${/\.svg$/i.test(d.image)?` data-anim="${esc(d.image)}"`:''}></div>`:`<div class="pic" aria-hidden="true"><svg viewBox="0 0 100 96">${(KIND[d.kind]||KIND.website).icon}</svg></div>`;
-const tile=(d,isNew)=>!d.link?`<div class="tile soon">${pic(d)}<span class="txt"><h3>${esc(d.title)}</h3><p>${esc(d.about)}</p><small>Coming soon</small></span></div>`:`<a class="tile" href="${esc(d.link)}"${ext(d.link)?' target="_blank" rel="noopener"':''}>${isNew?'<span class="new">New</span>':''}${pic(d)}<span class="txt"><h3>${esc(d.title)}</h3><p>${esc(d.about)}</p>${ext(d.link)?'<small>Opens a new page</small>':''}</span></a>`;
+const tile=(d,isNew)=>!d.link?`<div class="tile soon">${pic(d)}<span class="txt"><h3>${esc(d.title)}</h3><p>${esc(d.about)}</p><small>Coming soon</small></span></div>`:`<a class="tile" href="${esc(d.link)}"${ext(d.link)?' target="_blank" rel="noopener"':''}>${isNew?'<span class="new">New</span>':''}${d.outside||ext(d.link)?'<span class="out" title="Takes you to another website"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="sr">Takes you to another website</span></span>':''}${pic(d)}<span class="txt"><h3>${esc(d.title)}</h3><p>${esc(d.about)}</p>${ext(d.link)?'<small>Opens a new page</small>':''}</span></a>`;
 const card=d=>`<article class="card">${d.kind==='lesson'&&vid(d)?vid(d):art(d.kind)}<div class="body"><h3>${esc(d.title)}</h3><p>${esc(d.about)}</p>${btn(d)}</div></article>`;
 
 const items=(typeof DROPS!=='undefined'?DROPS:[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
@@ -223,7 +229,8 @@ function seq(){
 }
 function route(){let h=location.hash.slice(1);if(h==='help')h='life';tab=h in TABS?h:'crafts';draw()}
 window.addEventListener('hashchange',route);
-document.getElementById('q').addEventListener('input',e=>{query=e.target.value;draw()});
+const qBox=document.getElementById('q');qBox.addEventListener('input',e=>{query=e.target.value;draw()});
+{const q0=new URLSearchParams(location.search).get('q');if(q0){qBox.value=q0;query=q0}}
 route();
 }
 </script>

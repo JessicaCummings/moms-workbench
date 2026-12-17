@@ -19,19 +19,19 @@ h1{font-size:clamp(32px,5vw,42px);line-height:1.1;margin:8px 0 8px}
 .get img{width:160px;height:160px;background:#fff;padding:8px;border-radius:8px}
 .get h2{margin:0 0 6px;font-size:22px}.get p{margin:0 0 12px}
 .go{display:inline-flex;align-items:center;min-height:56px;padding:10px 28px;border-radius:9999px;background:var(--brand);color:var(--onBrand);font-weight:700;text-decoration:none}
-ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px}
-li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
-li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--onBrand);font-weight:700}
-li b{display:block;font-size:20px}
+.wrap ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px}
+.wrap li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.wrap li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--onBrand);font-weight:700}
+.wrap li b{display:block;font-size:20px}
 .note{color:var(--soft);font-size:17px;margin-top:20px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media(max-width:600px){.get{grid-template-columns:minmax(0,1fr)}.get img{display:none}}
 </style>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('wb-mode')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../shared/site.css">
 </head>
-<body>
+<body data-title="Flipp: sales on your list" data-mode="life">
 <div class="wrap">
-<a class="back" href="../../#life">← Back to Mom's Workbench</a>
 <h1>Find sales on your shopping list with Flipp</h1>
 <p class="lede">Flipp is a free phone app. You type what you need, and it shows which stores have it on sale this week, like Meijer, Kroger and Aldi.</p>
 <div class="get">
@@ -49,5 +49,6 @@ li b{display:block;font-size:20px}
 </ol>
 <p class="note">You don't need an account to use it. If a store doesn't show up, it may not be in Flipp near you. Stuck? Call Jess.</p>
 </div>
+<script src="../../shared/bar.js"></script>
 </body>
 </html>
