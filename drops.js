@@ -10,6 +10,7 @@
 //  about  : one plain sentence: what it does for HER
 //  button : the words on the button ("Get it free", "Open it", "Watch")
 //  link   : where the button goes (a web address, or a folder like "converter/")
+//           leave it "" to show the tile as "Coming soon"
 //  video  : (optional) a YouTube video id, the part after "watch?v="
 //  image  : (optional) picture on the tile, a file in the images/ folder,
 //           like "images/fonts.svg" (a .png or .jpg works too)
@@ -27,11 +28,11 @@ const DROPS = [
   },
   {
     date: "2026-12-25",
-    kind: "website",
-    title: "Free Photoshop: Photopea",
-    about: "Works just like Photoshop, right in your web browser. Nothing to install, nothing to pay.",
-    button: "Open it free",
-    link: "https://www.photopea.com/",
+    kind: "tool",
+    title: "PhotoCraft",
+    about: "Your photo editor for fixing and decorating pictures, right here on your Workbench.",
+    button: "Open it",
+    link: "",
     image: "images/photo-editor.svg",
     tab: "crafts"
   },
